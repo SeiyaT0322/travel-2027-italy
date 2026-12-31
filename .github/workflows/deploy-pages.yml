@@ -16,7 +16,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Italy app branch
         uses: actions/checkout@v4
@@ -55,3 +55,5 @@ jobs:
 # Retry 20270101-3: aligned module graph after regression failure
 
 # Release 20270101-4: lodging, city map links and calendar empty states
+
+# Release 20270101-5: embedded city maps, navigation and supported browser runner
