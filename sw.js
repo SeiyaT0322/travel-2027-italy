@@ -1,5 +1,5 @@
-const CACHE='italy-demo-v9';
-const ASSETS=['./','./index.html','./src/morocco-layout.css','./src/italy.css?v=20261231-8','./src/app.mjs?v=20261231-8','./src/guide.mjs?v=20261231-8','./src/timeline.mjs?v=20261231-8','./src/travel.mjs?v=20261231-8','./src/expense.mjs?v=20261231-8','./src/preferences.mjs?v=20261231-8','./src/assistant.mjs?v=20261231-8','./manifest.webmanifest','./icon.svg'];
+const CACHE='italy-demo-v10';
+const ASSETS=['./','./index.html','./src/morocco-layout.css?v=20261231-9','./src/italy-theme.css?v=20261231-9','./src/app-shell.css?v=20261231-9','./src/shell-italy.css?v=20261231-9','./src/app-shell.mjs?v=20261231-9','./src/italy.css?v=20261231-9','./src/app.mjs?v=20261231-9','./src/guide.mjs?v=20261231-9','./src/timeline.mjs?v=20261231-9','./src/travel.mjs?v=20261231-9','./src/expense.mjs?v=20261231-9','./src/preferences.mjs?v=20261231-9','./src/assistant.mjs?v=20261231-9','./manifest.webmanifest','./icon.svg'];
 const urls=ASSETS.map(a=>new URL(a,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('italy-demo-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

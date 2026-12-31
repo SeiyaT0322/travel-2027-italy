@@ -1,0 +1,94 @@
+/* Optional app shell: remove the two app-shell includes to restore the original guide. */
+.appShell #nav,.appShell .locationIndicator{display:none!important}
+.appShell .page>section[hidden],.appShell #appHome[hidden],.appShell #appReservations[hidden],.appShell #appSchedule[hidden],.appShell>.hero[hidden]{display:none!important}
+.appShell .page{padding-bottom:26px}.appShell{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.appShell .page>section:not(#appHome):not(#appReservations):not(#appSchedule){padding-top:18px}
+.appShell #appHome{padding-top:18px}.appShell #appHome h3{margin:20px 0 10px;font-size:17px}
+.appShell .appTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.appShell .appTile{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;min-height:85px;padding:12px 5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:13px;font-weight:650;text-decoration:none;box-shadow:var(--shadow)}
+.appShell .appTile svg,.appShell .appBottom svg{width:24px;height:24px;stroke:#2175b8;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.appShell.dark .appTile svg,.appShell.dark .appBottom svg{stroke:#86c9f8}
+.appShell .appPhotoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.appShell .appPhoto{display:block;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);text-decoration:none}
+.appShell .appPhoto img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.appShell .appPhoto span{display:block;padding:10px 12px;font-weight:700}.appShell .appPhoto small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.appShell .appBottom{position:fixed;z-index:45;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0000000c}
+.appShell .appBottomInner{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.appShell .appBottom a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);text-decoration:none;padding:4px 0;line-height:1.35}
+.appShell .appBottom a:not([aria-current]) svg{stroke:var(--muted)}.appShell .appBottom a[aria-current]{font-weight:800;color:var(--teal)}
+.appShell .todayCard{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow);touch-action:pan-y}
+.appShell .todayTop,.appShell .todayDate,.appShell .todayPlan{display:flex;align-items:center;justify-content:space-between;gap:8px}.appShell .todayTop b{color:var(--teal);font-size:13px;letter-spacing:.06em}.appShell .todayCard button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:5px 10px}.appShell .todayDate{margin:12px 0;text-align:center}.appShell .todayDate strong{display:block;font-size:18px}.appShell .todayDate small{color:var(--muted)}
+.appShell .todayClocks,.appShell .todayWeather{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.appShell .todayClocks>div,.appShell .todayWeather>div,.appShell .todayNext{background:var(--bg);padding:10px;border-radius:9px}.appShell .todayClocks strong{display:block;font-size:27px;font-variant-numeric:tabular-nums}.appShell .todayClocks small,.appShell .todayWeather small{display:block;color:var(--muted);font-size:11px}.appShell .todayWeather{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:9px}.appShell .todayWeather>div{text-align:center;font-size:13px}.appShell .todayPlan{justify-content:flex-start;border-bottom:1px solid var(--line);padding:7px 0;font-size:13px}.appShell .todayPlan time{color:var(--muted);min-width:45px}.appShell .todayDots{display:flex;justify-content:center;gap:5px;margin-top:10px}.appShell .todayDots button{padding:0;width:8px;height:8px;border-radius:50%;background:var(--line)}.appShell .todayDots button[aria-current]{background:var(--teal)}.appShell .appBack{display:inline-block;font-size:13px;margin-top:10px}.appShell .appSubnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.appShell .appSubnav a{border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:var(--paper);font-size:13px}
+@media print{.appShell .appBottom,.appShell #appHome,.appShell #appReservations,.appShell #appSchedule,.appShell .appBack{display:none!important}.appShell .page>section[hidden]{display:block!important}.appShell{padding-bottom:0}}
+
+.appShell .sectHead .num{display:none}.appShell .sectHead{padding-left:10px}
+.appShell .todayTop [data-today="reset"]{font-size:11px;line-height:1.25;padding:3px 6px;min-height:0}
+.appShell .appPhoto>a:first-child{display:block;color:var(--ink);text-decoration:none}
+.appShell .appPhoto .appPhotoCredit{display:block;padding:0 10px 7px;font-size:9px;color:var(--muted)}
+.appShell #appReservations .appTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.appShell #appReservations{padding-top:18px}
+@media(max-width:680px){body.page-index.appShell .topInner .logo{font-size:14px;letter-spacing:.12em;gap:7px;white-space:nowrap}body.page-index.appShell .topInner .moroccoFlag{width:30px;height:20px}body.page-index.appShell .topActions{gap:3px!important}body.page-index.appShell .topActions .smallbtn{padding:4px;font-size:10px}body.page-index.appShell .placeLanguageSelect{width:78px!important;max-width:78px!important}body.page-index.appShell .topInner{flex-wrap:nowrap}}
+@media(max-width:380px){body.page-index.appShell .topInner .logo{font-size:12px;letter-spacing:.045em;gap:5px}body.page-index.appShell .topInner .moroccoFlag{width:27px;height:18px}body.page-index.appShell .placeLanguageSelect{width:72px!important;max-width:72px!important}}
+.page-expenses.appShell{--teal:#2175b8}.page-expenses.appShell .top{position:sticky;top:0;z-index:30}.page-expenses.appShell main{padding-bottom:16px}
+
+.appShell .todayTop [data-today="reset"]{font-size:13px;padding:6px 10px;min-height:32px}
+.appShell .appSectionNav{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:3px 0 9px}.appShell .appSectionNav[hidden]{display:none!important}.appShell .appSectionNav button{white-space:nowrap;flex:none;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);font-size:13px;padding:5px 11px}.appShell .appSectionNav button:active{background:var(--teal);color:white}
+.appShell #culture .panel{margin-bottom:18px}.appShell #culture .panel + *{margin-top:16px}
+.appShell #summary .grid2{display:block}.appShell #summary .grid2>.panel{margin-bottom:14px}
+.appShell #todayCard{overflow:hidden}
+.page-booking.appShell{--teal:#2175b8}
+@media print{.appSectionNav{display:none!important}}
+
+/* Tour inclusions: frozen category column and date header. */
+.tourTotals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}.tourTotals>div{padding:12px 8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;text-align:center}.tourTotals strong{display:block;color:var(--teal,#2175b8);font-size:19px}.tourTotals small{display:block;color:var(--muted);font-size:12px}
+.tourScroll{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:10px;scrollbar-width:thin;isolation:isolate}.tourMatrix{border-collapse:separate;border-spacing:0;min-width:100%;width:max-content;font-size:13px;line-height:1.55}.tourMatrix th,.tourMatrix td{box-sizing:border-box;width:158px;min-width:158px;max-width:158px;padding:11px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}.tourMatrix thead th{position:sticky;top:0;z-index:3;background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 2px 3px #0000000c}.tourMatrix thead th small{display:block;color:var(--muted);font-size:10px}.tourMatrix th:first-child{position:sticky;left:0;z-index:2;width:95px;min-width:95px;max-width:95px;background:var(--paper);color:var(--ink);box-shadow:2px 0 4px #0000000c}.tourMatrix thead th:first-child{z-index:4}.tourMatrix .tourIncluded{background:#e9f3f9;color:#254d65}.tourMatrix .tourUnknown{background:#fff3db;color:#795c22}.tourMatrix .tourNone{background:var(--paper);color:var(--muted);text-align:center}.tourLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}.tourLegend span:nth-child(1){color:#2175b8}.tourLegend span:nth-child(2){color:#9c6c19}#tour-included .panel+.panel{margin-top:16px}
+body.dark .tourMatrix .tourIncluded{background:#203f52;color:#d4ebfa}body.dark .tourMatrix .tourUnknown{background:#493b25;color:#ffe6a9}
+.appShell .appSectionNav{padding:8px 0 9px;margin-top:4px;border-top:1px solid var(--line)}
+.appShell .appSectionNav button{font-size:14px;padding:7px 13px}
+.appShell .appSectionNav button[aria-current="location"]{background:#2175b8;color:#fff;border-color:#2175b8;font-weight:700}
+.appShell .appPosition{padding:0 0 10px;color:#2175b8;font-size:12px;font-weight:600}
+.appShell .appPosition[hidden]{display:none!important}
+@media(max-width:680px){.tourTotals{grid-template-columns:repeat(2,minmax(0,1fr))}.tourMatrix th,.tourMatrix td{width:145px;min-width:145px;max-width:145px}.tourMatrix th:first-child{width:85px;min-width:85px;max-width:85px}}
+@media print{.tourScroll{overflow:visible;max-height:none}.tourMatrix{width:100%;table-layout:fixed;font-size:8px}.tourMatrix th,.tourMatrix td,.tourMatrix th:first-child{width:auto;min-width:0;max-width:none;position:static;padding:4px}.appPosition{display:none!important}}
+
+/* Uniform section tabs on both public and private screens. */
+.appShell .appSectionNav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(100px,1fr);align-items:stretch;gap:6px;overflow-x:auto;padding:9px 0 8px}
+.appShell .appSectionNav button{box-sizing:border-box;width:100%;min-width:100px;min-height:37px;height:37px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 8px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif;border-radius:20px;text-align:center}
+.appShell .appSectionNav button[aria-current="location"],.appShell .appSectionNav button.is-current{background:#2175b8!important;color:#fff!important;border-color:#2175b8!important;font-weight:600}
+.appShell .appPosition{color:#2175b8!important;font-size:12px;line-height:1.5;font-weight:600;padding-bottom:8px}
+.appShell.dark .appPosition{color:#86c9f8!important}
+@media(max-width:680px){.appShell .appSectionNav{grid-auto-columns:minmax(91px,1fr)}.appShell .appSectionNav button{min-width:91px;font-size:12px}}
+
+/* Native scrolling keeps adjacent day content under the finger. */
+.appShell #todayCard{touch-action:auto}
+.appShell .todayCarouselWrap{position:relative;min-width:0}
+.appShell .todayViewport{width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;transition:height .32s cubic-bezier(.2,.75,.25,1)}
+.appShell .todayViewport::-webkit-scrollbar{display:none}
+.appShell .todayTrack{display:flex;align-items:flex-start;width:100%;gap:0}
+.appShell .todaySlide{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;padding:0 1px 3px}
+.appShell .todaySlide .todayDate{justify-content:center;padding:0 38px;min-height:52px}
+.appShell .todayCarouselWrap .todayArrow{position:absolute;top:18px;width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:23px;line-height:1;border-radius:9px}
+.appShell .todayPrev{left:1px}.appShell .todayNextArrow{right:1px}.appShell .todayArrow:disabled{opacity:.3;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.appShell .todayViewport{transition:none}}
+
+/* Keep tour matrix and explanatory note in separate layout boxes. */
+#tour-included .tourScroll{display:block;position:relative;max-height:65vh;overflow:auto;margin:0 0 20px;isolation:isolate;contain:paint}
+#tour-included .tourScroll + p.sub{display:block;position:relative;clear:both;margin:0 0 8px;padding:0;line-height:1.75}
+@media print{#tour-included .tourScroll{max-height:none;overflow:visible;contain:none}}
+
+.offlineActions{display:flex;gap:8px;flex-wrap:wrap}.offlineActions button{padding:9px 13px}.offlineActions #deleteOffline{color:#a32d3c;border-color:#a32d3c}.offlineActions button:disabled{opacity:.45}
+.appShell .todayViewport{scroll-padding:0;scroll-behavior:auto}.appShell .todaySlide{scroll-margin:0}
+@media print{body.printGuide>.hero{display:block!important}body.printGuide>footer{display:block!important}body.printGuide .page>section[id]:not(#appHome):not(#appReservations):not(#appSchedule):not(#travelBot){display:block!important}body.printGuide .page>section.travelExpensePanel{display:none!important}body.printGuide .dayAccordion>summary{position:static!important}body.printGuide .dayAccordion{break-inside:auto}body.printGuide .dayAccBody{display:block!important}body.printGuide .tourScroll{max-height:none!important;overflow:visible!important}}
+
+/* Today is button-driven; no horizontally scrollable date rail. */
+.appShell .todayViewport{overflow:hidden;overflow:clip;scroll-snap-type:none;touch-action:pan-y;height:auto;transition:none}
+.appShell .todayTrack{display:block;width:100%}.appShell .todaySlide{width:100%;scroll-snap-align:none}
+.appShell .todayCarouselWrap .todayArrow{top:10px;width:44px;height:44px;padding:0;background:#2175b8;color:#fff;border:1px solid #2175b8;border-radius:12px;box-shadow:0 2px 5px #2175b822}
+.appShell .todayArrow svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.appShell .todayCarouselWrap .todayArrow:disabled{opacity:1;background:var(--bg);border-color:var(--line);color:var(--muted);box-shadow:none}
+.appShell .todaySlide .todayDate{padding:0 50px;min-height:58px}
+
+.homeUtilities{margin:18px 0;color:var(--muted)}.homeUtilities summary{cursor:pointer;padding:10px 0}.homeUtilities .appTiles{margin-top:8px}.todayCityMap{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper)}.todayCityMap summary{cursor:pointer;font-weight:700;color:var(--teal)}.todayCityMap svg{display:block;width:100%;max-height:260px;margin:8px 0}.cityMapList{display:grid;gap:5px;margin-top:8px}.cityMapList a{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);padding:4px 0}.cityMapList a b{color:white;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none}.cityMapList a small{margin-left:auto;white-space:nowrap}
+
+/* Leaflet needs an explicit height; contain map layers and keep labels legible. */
+.appShell .cityMapCanvas{width:100%;height:clamp(300px,48vw,480px);position:relative;isolation:isolate;overflow:hidden;background:#e7ebed;border-radius:10px;margin:10px 0;touch-action:none;z-index:0}.appShell .cityNumberIcon{background:none;border:0}.appShell .cityNumberIcon span{display:grid;place-items:center;width:26px;height:26px;border:2px solid white;border-radius:50%;color:white;font-size:12px;font-weight:700;box-shadow:0 1px 4px #0005}.appShell .citySpotLabel{font-size:11px;font-weight:700;padding:3px 5px;color:#263544;background:#fffffff2;border:1px solid #b9c6cf;box-shadow:0 1px 3px #0002;white-space:nowrap}.appShell .cityMapCanvas .leaflet-control a{color:#263544}.appShell .cityMapCanvas .leaflet-control-attribution a{color:#2175b8}.appShell .cityMapCanvas .leaflet-container{font-family:inherit}.appShell .todayCard:has(.cityMapCanvas) .todayViewport,.appShell .todayCard:has(.cityMapCanvas){touch-action:auto}.appShell .cityMapStatus{display:block;color:var(--muted);font-size:12px}.appShell .cityMapCanvas .leaflet-popup-content a{color:#2175b8}.appShell .todayCityMap .leaflet-container img,.appShell .todayCityMap .leaflet-tile{max-width:none!important;max-height:none!important}
+

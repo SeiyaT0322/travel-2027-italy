@@ -1,16 +1,25 @@
-import {CATS,PEOPLE,payload,displayMinor,totals,yenTotals,gasClient} from './travel.mjs?v=20261231-8';
-import {bookingGroups, calendarDays, budgetEstimate, PACKING_GROUPS, loadPacking, savePacking} from './guide.mjs?v=20261231-8';
-import {buildTimeline,minuteLabel,searchGuide,displayNames} from './timeline.mjs?v=20261231-8';
-import {newToken,readSession,writeSession,clearSession,validSession,readNames,writeNames,clearNames,SESSION_KEY} from './preferences.mjs?v=20261231-8';
-import {guideAnswer} from './assistant.mjs?v=20261231-8';
+import {CATS,PEOPLE,payload,displayMinor,totals,yenTotals,gasClient} from './travel.mjs?v=20261231-9';
+import {bookingGroups, calendarDays, budgetEstimate, PACKING_GROUPS, loadPacking, savePacking} from './guide.mjs?v=20261231-9';
+import {buildTimeline,minuteLabel,searchGuide,displayNames} from './timeline.mjs?v=20261231-9';
+import {newToken,readSession,writeSession,clearSession,validSession,readNames,writeNames,clearNames,SESSION_KEY} from './preferences.mjs?v=20261231-9';
+import {guideAnswer} from './assistant.mjs?v=20261231-9';
 const $=id=>document.getElementById(id), node=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e;};
 const demoTrip={days:[{date:"2027-01-10",title:"サンプル Day 1｜ローマ",detail:"市内観光（仮）",events:[{title:"サンプル 観光",start:"2027-01-10T09:00:00+01:00",end:"2027-01-10T12:00:00+01:00",kind:"tour",status:"provisional"}]},{date:"2027-01-11",title:"サンプル Day 2｜ナポリ",detail:"移動・市内観光（仮）",events:[{title:"サンプル 鉄道",start:"2027-01-11T10:00:00+01:00",end:"2027-01-11T12:00:00+01:00",kind:"train",status:"provisional"}]},{date:"2027-01-12",title:"サンプル Day 3｜ポンペイ",detail:"遺跡見学（仮）"}],bookings:[]};
 let trip=demoTrip,items=[],api=null,edit=null,pending=null,busy=false,dirty=false,lastAttempt=0;
-let timelineZone='Europe/Rome',names=readNames();
+let timelineZone='Europe/Rome',names=readNames(),todayIndex=null;
 let session=null, expiryTimer=null;
 const ENDPOINT="https://italy-expenses-api.ts0322.workers.dev";
 function nowDate(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
-function clock(){$('clock').textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:'Europe/Rome',dateStyle:'full',timeStyle:'short'}).format(new Date());const d=trip.days.find(d=>d.date===nowDate());$('todayPlan').textContent=d?d.title+' ／ '+d.detail:'本日の予定は未登録です';}
+function clock(){
+ const now=new Date(),fmt=z=>new Intl.DateTimeFormat('ja-JP',{timeZone:z,hour:'2-digit',minute:'2-digit'}).format(now);
+ $('clock').textContent=fmt('Europe/Rome');$('japanClock').textContent=fmt('Asia/Tokyo');
+ const real=api?calendarDays(trip.days):[],today=nowDate(),current=real.findIndex(d=>d.date===today),days=real.length?real:[],selected=todayIndex===null?(current<0?0:current):Math.max(0,Math.min(days.length-1,todayIndex)),d=days[selected];
+ $('todayDate').textContent=d?d.date:today;$('todayDayNumber').textContent=d?'Day '+(selected+1)+' / '+days.length:api?'旅行日程未登録':'接続すると旅行日程を表示';
+ $('todayPrev').disabled=!d||selected===0;$('todayNext').disabled=!d||selected===days.length-1;
+ $('todayPlan').textContent=d?d.title+' ／ '+d.detail:'本日の予定は未登録です';
+}
+$('todayPrev').onclick=()=>{const i=trip.days.findIndex(d=>d.date===nowDate());todayIndex=Math.max(0,(todayIndex??Math.max(0,i))-1);clock();};
+$('todayNext').onclick=()=>{const i=trip.days.findIndex(d=>d.date===nowDate());todayIndex=Math.min(trip.days.length-1,(todayIndex??Math.max(0,i))+1);clock();};
 function bookingCard(b){const det=node('details','');det.className='guideCard';det.append(node('summary',String(b.title||'')),node('p',String(b.detail||'')));if(b.hotel&&typeof b.hotel==='object'){const body=node('div','');body.className='guideBody';for(const [key,label] of Object.entries({address:'所在地',amenities:'設備・備品',meals:'朝食・食事',luggage:'荷物預かり',check:'チェックイン・アウト',reviews:'公開口コミの傾向',checked:'確認根拠'})){if(b.hotel[key]){const f=node('div','');f.className='guideField';f.append(node('b',label),node('p',String(b.hotel[key])));body.append(f);}}try{const u=new URL(b.hotel.source);if(u.protocol==='https:'&&!u.username&&!u.password){const link=node('a','公式情報 ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';link.className='guideLink';body.append(link);}}catch{}det.append(body);}return det;}
 function bookingSection(id,records){const target=$(id);target.replaceChildren();if(!api){target.append(node('p','接続すると専用の予約情報を表示します。'));return;}if(!records.length){target.append(node('p','該当する予約情報は未登録です。'));return;}for(const b of records)target.append(bookingCard(b));}
 function renderTimeline(){
@@ -43,10 +52,10 @@ function renderTrip(){
   }
   if(!days.length)cal.append(node('p','日程は未登録です。'));
   const groups=bookingGroups(trip.bookings);
-  bookingSection('flightList',[...groups.air,...groups.rail]);bookingSection('hotelList',groups.hotel);bookingSection('tourList',groups.tour);bookingSection('bookingList',trip.bookings);
+  bookingSection('flightList',groups.air);bookingSection('railList',groups.rail);bookingSection('hotelList',groups.hotel);bookingSection('tourList',groups.tour);bookingSection('bookingList',trip.bookings);
   renderTimeline();$('guideSearchResults').replaceChildren();
   clock();
-  const today=days.find(d=>d.date===nowDate());$('todayPlan').textContent=today?today.title+' ／ '+today.detail:'本日の予定は未登録です';
+
 }
 function syncMode(){$('custom').hidden=$('mode').value!=='custom';}
 function reset(){$('expenseForm').reset();$('date').value=nowDate();edit=null;pending=null;dirty=false;syncMode();$('editTitle').textContent='支出登録';$('cancel').hidden=true;$('save').textContent=api?'登録':'試験登録';}
@@ -57,7 +66,7 @@ function render(){
   $('balances').replaceChildren();const t=totals(items);for(const c of ['EUR','JPY']){const title=node('h4',c);const g=node('div','');g.className='grid3';t[c].forEach((v,i)=>{const a=node('div',names[i]);a.className='balance';a.append(node('b',displayMinor(v,c)));g.append(a);});$('balances').append(title,g);}
   const y=yenTotals(items),g=node('div','');g.className='grid3';for(const [i,n] of y.balances.entries()){const b=node('div',names[i]);b.className='balance';b.append(node('b',displayMinor(n,'JPY')));g.append(b);}$('yenBalances').replaceChildren(g);$('yenNote').textContent='対象支出：'+displayMinor(y.total,'JPY')+(y.excluded?' ／ 円換算額のない明細 '+y.excluded+'件は集計対象外':'');
 }
-function fill(x){if(busy)return;edit=x;pending=null;for(const k of ['date','payer','category','currency','mode','memo'])$(k).value=x[k];$('amount').value=String(x.amount/(x.currency==='EUR'?100:1));['a','b','c'].forEach((k,i)=>$(k).value=String(x.shares[i]/(x.currency==='EUR'?100:1)));syncMode();$('editTitle').textContent='支出編集';$('save').textContent='更新';$('cancel').hidden=false;$('expenseForm').scrollIntoView({block:'start'});}
+function fill(x){if(busy)return;location.hash='register';edit=x;pending=null;for(const k of ['date','payer','category','currency','mode','memo'])$(k).value=x[k];$('amount').value=String(x.amount/(x.currency==='EUR'?100:1));['a','b','c'].forEach((k,i)=>$(k).value=String(x.shares[i]/(x.currency==='EUR'?100:1)));syncMode();$('editTitle').textContent='支出編集';$('save').textContent='更新';$('cancel').hidden=false;$('expenseForm').scrollIntoView({block:'start'});}
 async function reload(){const candidate=api;if(candidate){const r=await candidate('list');if(api!==candidate)return false;items=r.items;}render();return true;}
 function lock(v){busy=v;$('save').disabled=v;$('connectButton').disabled=v;$('logout').disabled=v;$('refresh').disabled=v;}
 function error(e){if(e?.message==='認証できません'){disconnect('認証が無効です。再接続してください。');return;}$('status').textContent=e?.message==='Invalid shares'?'3人の負担額合計と支払額を一致させてください。':e?.message==='Invalid expense'?'金額を確認してください。':String(e?.message||'処理に失敗しました');}
@@ -71,8 +80,9 @@ $('expenseForm').onsubmit=async e=>{e.preventDefault();if(busy)return;
   }catch(e){error(e);}finally{lock(false);}
 };
 
+function applyTripNames(){names=api&&Array.isArray(trip.participants)&&trip.participants.length===3?displayNames(trip.participants):readNames();applyNames();for(const [i,id] of ['nameA','nameB','nameC'].entries())$(id).value=names[i]===PEOPLE[i]?'':names[i];$('participantSettings').dataset.locked=String(!!(api&&Array.isArray(trip.participants)&&trip.participants.length===3));$('participantSettings').hidden=$('participantSettings').dataset.locked==='true'||location.hash==='#overview';}
 function activate(candidate,r,t,message,s=null){
-  api=candidate;items=r.items;trip=t.trip;session=s;$('key').value='';$('connectForm').hidden=true;$('logout').hidden=false;$('refresh').hidden=false;$('restoreSession').hidden=true;lastAttempt=Date.now();
+  api=candidate;items=r.items;trip=t.trip;todayIndex=null;applyTripNames();session=s;$('key').value='';$('connectForm').hidden=true;$('logout').hidden=false;$('refresh').hidden=false;$('restoreSession').hidden=true;lastAttempt=Date.now();
   $('modeNotice').textContent='専用GASに接続中。認証された旅行情報と支出を表示しています。';reset();renderTrip();render();$('connectionStatus').textContent=message;
   clearTimeout(expiryTimer);if(s)expiryTimer=setTimeout(()=>{if(session&&!validSession(session))disconnect('認証期限が切れました。再接続してください。');},Math.max(0,s.expiresAt-Date.now()+10));
 }
@@ -88,7 +98,7 @@ try{
   }
   clearSession();activate(candidate,r,t,$('rememberDevice').checked?'接続しました（サーバーが7日保持未対応です。今回はメモリ内のみ）。':'接続しました（このページのみ）。');
 }catch(e){$('key').value='';$('connectionStatus').textContent='接続できません：'+String(e.message||'通信エラー');}finally{lock(false);}};
-function disconnect(message='ログアウトしました'){clearTimeout(expiryTimer);session=null;clearSession();api=null;items=[];trip=demoTrip;$('guideQuery').value='';$('assistantQuestion').value='';$('assistantOutput').replaceChildren();$('endpoint').value=ENDPOINT;$('refresh').hidden=true;$('refreshStatus').textContent='';$('key').value='';$('connectForm').hidden=false;$('logout').hidden=true;$('restoreSession').hidden=true;$('modeNotice').textContent='一般の旅行ガイドを表示中。実際の旅行日程・予約・支出は接続後に表示します。未接続の支出入力は試験用です。';reset();render();renderTrip();$('status').textContent='';$('connectionStatus').textContent=message;}
+function disconnect(message='ログアウトしました'){clearTimeout(expiryTimer);session=null;clearSession();api=null;items=[];trip=demoTrip;todayIndex=null;applyTripNames();$('guideQuery').value='';$('assistantQuestion').value='';$('assistantOutput').replaceChildren();$('endpoint').value=ENDPOINT;$('refresh').hidden=true;$('refreshStatus').textContent='';$('key').value='';$('connectForm').hidden=false;$('logout').hidden=true;$('restoreSession').hidden=true;$('modeNotice').textContent='一般の旅行ガイドを表示中。実際の旅行日程・予約・支出は接続後に表示します。未接続の支出入力は試験用です。';reset();render();renderTrip();$('status').textContent='';$('connectionStatus').textContent=message;}
 async function logout(){if(busy)return;const old=api,hadSession=!!session;lock(true);disconnect();try{if(old&&hadSession)await old('sessionRevoke');}catch(e){$('connectionStatus').textContent='端末からログアウトしました。通信エラーによりサーバー側の無効化は未確認です（期限で失効）。';}finally{lock(false);}}
 $('logout').onclick=logout;
 async function restore(){if(busy||api)return;const s=readSession();if(!s){$('restoreSession').hidden=true;return;}lock(true);$('connectionStatus').textContent='保存済みセッションを確認しています…';
@@ -102,7 +112,7 @@ async function refresh(manual=false){
   if(edit||pending||dirty){if(manual)$('refreshStatus').textContent='入力中の明細を保存または取消してから更新してください。';return;}
   if(!manual&&Date.now()-lastAttempt<60000)return;
   lastAttempt=Date.now();lock(true);$('refreshStatus').textContent='更新中…';
-  try{const candidate=api;const [r,t]=await Promise.all([candidate('list'),candidate('trip')]);if(api!==candidate)return;items=r.items;trip=t.trip;renderTrip();render();$('refreshStatus').textContent='最新情報を取得しました';}
+  try{const candidate=api;const [r,t]=await Promise.all([candidate('list'),candidate('trip')]);if(api!==candidate)return;items=r.items;trip=t.trip;applyTripNames();renderTrip();render();$('refreshStatus').textContent='最新情報を取得しました';}
   catch(e){if(e.message==='認証できません'){disconnect('認証が無効です。再接続してください。');}else $('refreshStatus').textContent='更新できませんでした。前回の情報を表示しています。';}finally{lock(false);}
 }
 $('refresh').onclick=()=>refresh(true);
@@ -111,8 +121,8 @@ window.addEventListener('focus',()=>refresh());document.addEventListener('visibi
 $('mode').onchange=syncMode;$('cancel').onclick=()=>{if(!busy&&!pending)reset();else if(pending)$('status').textContent='保存結果が不明です。同じ明細で再試行してください。';};$('dark').onclick=()=>document.body.classList.toggle('dark');
 for(const c of CATS)$('category').append(node('option',c));
 function applyNames(){for(const [i,k] of ['A','B','C'].entries()){$('payer').options[i].textContent=names[i];$('shareLabel'+k).textContent=names[i]+'の負担';}}
-$('saveNames').onclick=()=>{if(busy)return;names=displayNames(['nameA','nameB','nameC'].map(id=>$(id).value));const ok=writeNames(names);applyNames();render();$('nameStatus').textContent=ok?'この端末に表示名を保存しました':'端末に保存できません。今回はこの画面のみです';};
-$('clearNames').onclick=()=>{clearNames();names=[...PEOPLE];for(const id of ['nameA','nameB','nameC'])$(id).value='';applyNames();render();$('nameStatus').textContent='保存した表示名を消去しました';};
+$('saveNames').onclick=()=>{if(busy||api&&Array.isArray(trip.participants))return;names=displayNames(['nameA','nameB','nameC'].map(id=>$(id).value));const ok=writeNames(names);applyNames();render();$('nameStatus').textContent=ok?'この端末に表示名を保存しました':'端末に保存できません。今回はこの画面のみです';};
+$('clearNames').onclick=()=>{if(api&&Array.isArray(trip.participants))return;clearNames();names=[...PEOPLE];for(const id of ['nameA','nameB','nameC'])$(id).value='';applyNames();render();$('nameStatus').textContent='保存した表示名を消去しました';};
 for(const [i,id] of ['nameA','nameB','nameC'].entries())$(id).value=names[i]===PEOPLE[i]?'':names[i];applyNames();
 function guideRecords(){const rows=[];for(const id of ['summary','flights','hotels','days','basics','culture','facilities','restaurants','souvenirs','packing','tour-included']){const section=$(id);const heading=section.querySelector('h2')?.textContent||id;const entries=[...section.querySelectorAll('details,.souvenirItem')].filter(el=>!el.parentElement.closest('details'));if(!entries.length)rows.push({title:heading,text:section.textContent,id});else{for(const el of entries)rows.push({title:el.querySelector('summary,strong')?.textContent||heading,text:el.textContent,id});if(['hotels','summary','basics'].includes(id))rows.push({title:heading,text:section.textContent,id});}}return rows;}
 function runGuideSearch(){const q=$('guideQuery').value;const result=$('guideSearchResults');result.replaceChildren();if(!q.trim()){result.append(node('p','検索語を入力してください。'));return;}const found=searchGuide(q,guideRecords());if(!found.length){result.append(node('p','該当する掲載情報がありません。別のキーワードをお試しください。'));return;}for(const r of found){const row=node('div','');row.className='entry';const link=node('a',r.title);link.href='#'+r.id;link.className='guideLink';const excerpt=r.text.replace(/\s+/g,' ').trim().slice(0,180);row.append(link,node('p',excerpt));result.append(row);}}
