@@ -1,5 +1,5 @@
 name: Deploy Italy Pages
-# Trigger deployment from the latest dev/italy-mvp source (photo source correction 20261231-6)
+# Trigger deployment from the latest dev/italy-mvp source (session and guide assistant 20261231-7)
 on:
   push:
     branches: [main]
