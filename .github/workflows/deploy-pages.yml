@@ -41,3 +41,5 @@ jobs:
 # Release 20270101-3: dashboard and calendar repair with mandatory regression gate
 
 # Retry 20270101-3: aligned module graph after regression failure
+
+# Release 20270101-4: lodging, city map links and calendar empty states
