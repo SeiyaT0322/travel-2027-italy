@@ -31,3 +31,5 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # Release 20270101-1: private hotel detail parity
+
+# Release 20270101-2: attraction and shopping references
