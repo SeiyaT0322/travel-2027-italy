@@ -1,5 +1,5 @@
 name: Deploy Italy Pages
-# Trigger deployment from the latest dev/italy-mvp source (Morocco content parity 20261231-3)
+# Trigger deployment from the latest dev/italy-mvp source (timeline and hotel details 20261231-4)
 on:
   push:
     branches: [main]
