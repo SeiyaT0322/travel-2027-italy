@@ -1,5 +1,5 @@
 name: Deploy Italy Pages
-# Trigger deployment from the latest dev/italy-mvp source (JPY totals and refresh 20261231-2)
+# Trigger deployment from the latest dev/italy-mvp source (Morocco content parity 20261231-3)
 on:
   push:
     branches: [main]
