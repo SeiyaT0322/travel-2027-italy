@@ -1,5 +1,5 @@
 name: Deploy Italy Pages
-# Trigger deployment from the latest dev/italy-mvp source (backend error detail)
+# Trigger deployment from the latest dev/italy-mvp source (JPY totals and refresh 20261231-2)
 on:
   push:
     branches: [main]
