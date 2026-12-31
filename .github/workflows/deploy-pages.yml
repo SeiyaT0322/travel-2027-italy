@@ -1,5 +1,5 @@
 name: Deploy Italy Pages
-# Trigger deployment from the latest dev/italy-mvp source (cache-bust key8)
+# Trigger deployment from the latest dev/italy-mvp source (backend error detail)
 on:
   push:
     branches: [main]
