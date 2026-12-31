@@ -26,6 +26,18 @@ jobs:
         run: |
           for f in src/*.mjs; do node --check "$f" || exit 1; done
           node --test tests/*.test.mjs
+      - name: Mobile Chromium comparison and authenticated UI regression
+        run: |
+          set -eu
+          WORK=$(mktemp -d)
+          git clone --depth 1 https://github.com/SeiyaT0322/travel-2026-morocco.git "$WORK/morocco"
+          npm install --prefix "$WORK" --no-audit --no-fund playwright@1.58.2
+          "$WORK/node_modules/.bin/playwright" install --with-deps chromium
+          cp tests/browser-parity.mjs "$WORK/browser-parity.mjs"
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$WORK/italy-server.log" 2>&1 &
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$WORK/morocco" > "$WORK/morocco-server.log" 2>&1 &
+          sleep 2
+          node "$WORK/browser-parity.mjs"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
