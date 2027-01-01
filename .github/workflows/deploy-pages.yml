@@ -48,7 +48,7 @@ jobs:
 
       - name: Verify published version
         run: |
-          curl --fail --retry 3 --retry-delay 5 -sSL 'https://seiyat0322.github.io/travel-2027-italy/?v=20270101-12' | grep -F '版 20270101-12' >/dev/null
+          curl --fail --retry 3 --retry-delay 5 -sSL 'https://seiyat0322.github.io/travel-2027-italy/?v=20270101-13' | grep -F '版 20270101-13' >/dev/null
 
 # Release 20270101-1: private hotel detail parity
 
@@ -62,7 +62,7 @@ jobs:
 
 # Release 20270101-5: embedded city maps, navigation and supported browser runner
 
-# Release 20270101-12: daily details and diary draft
+# Release 20270101-13: daily details and diary draft
 
 # Hotel detail visibility and connection guidance
 
@@ -77,3 +77,5 @@ jobs:
 # Direct Morocco UI rebuild, retain mandatory release gate
 
 # Original Today carousel transplant
+
+# Original hotel and day accordion, expense metrics
