@@ -8,7 +8,7 @@ const button=document.getElementById('travelBotSubmit');
 const reset=document.getElementById('travelBotReset');
 const status=document.getElementById('travelBotStatus');
 if(!form||!input||!output||!button||!status)return;
-const ENDPOINT='https://morocco-travel-ai.ts0322.workers.dev/chat';
+const ENDPOINT='https://preview-disabled.invalid';
 const history=[];
 let waiting=false;
 function updateStatus(message){status.textContent=message;}
@@ -21,7 +21,7 @@ function message(who,text,state){
   return {row,content};
 }
 function scrollLatest(){output.scrollTop=output.scrollHeight;}
-async function ask(question){
+async function ask(question){ updateStatus('試験版：AI接続は停止中'); return;
  waiting=true;button.disabled=true;input.disabled=true;reset.disabled=true;
  message('あなた',question);
  const pending=message('AI','回答を作成しています…','loading');

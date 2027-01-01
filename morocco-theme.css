@@ -2,7 +2,7 @@
 :root{--ink:#38282b;--strong:#762732;--muted:#735b60;--line:#e7cfd0;--bg:#fcf5f4;--paper:#fff;--card:#fff;--teal:#2175b8;--accent:#2175b8;--orange:#1686c2;--pale:#faeaea;--soft:#faeaea;--shadow:0 4px 18px #792a3210}
 body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:16px;font-weight:500;color:var(--ink);background:var(--bg)}
 .logo,.brand{color:#a32d3c}
-.hero{color:#fff;background:linear-gradient(90deg,rgba(104,23,39,.92) 0%,rgba(117,30,44,.75) 38%,rgba(92,25,38,.22) 72%,rgba(60,18,29,.08) 100%),url("./morocco-hero.png") center 55% / cover no-repeat;border-bottom:1px solid #a94753}
+.hero{color:#fff;background:linear-gradient(90deg,rgba(104,23,39,.92) 0%,rgba(117,30,44,.75) 38%,rgba(92,25,38,.22) 72%,rgba(60,18,29,.08) 100%),url("https://seiyat0322.github.io/travel-2026-morocco/morocco-hero.png") center 55% / cover no-repeat;border-bottom:1px solid #a94753}
 .hero h1,.heading h1{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",Georgia,serif;font-weight:600;letter-spacing:.025em;color:#812a36}
 .hero h1{color:#fff}
 .heroDate{color:#eff9fc;font-weight:600}
@@ -90,7 +90,7 @@ h3,h4{color:#842e3c}
 .currencyOption{border-color:#dfc1c6}
 :focus-visible{outline:3px solid #399ade;outline-offset:3px}
 body.dark{--ink:#fae8eb;--strong:#d5eaff;--muted:#b4cbe0;--line:#405d76;--bg:#102132;--paper:#192f43;--card:#192f43;--teal:#86c9f8;--accent:#86c9f8;--orange:#86c9f8;--pale:#223f58;--soft:#223f58}
-body.dark .hero{background:linear-gradient(90deg,rgba(70,15,28,.94),rgba(80,20,32,.7) 45%,rgba(40,15,25,.2)),url("./morocco-hero.png") center 55% / cover no-repeat;color:#fff;border-color:#6c3e48}
+body.dark .hero{background:linear-gradient(90deg,rgba(70,15,28,.94),rgba(80,20,32,.7) 45%,rgba(40,15,25,.2)),url("https://seiyat0322.github.io/travel-2026-morocco/morocco-hero.png") center 55% / cover no-repeat;color:#fff;border-color:#6c3e48}
 body.dark :is(h1,h2,h3,h4,.heroDate,.logo,.brand){color:#fae8eb}
 body.dark .sectHead{background:#223f58}
 body.dark :is(.spot,.hotelResearch,.guideCard,.info:not(.warn),.dayAccordion>summary,.souvenirAccordion summary){background:#223f58;color:#fae8eb}

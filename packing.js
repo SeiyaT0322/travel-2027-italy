@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const root=document.getElementById('packing');if(!root)return;
-const key='morocco-2026-packing-v1';
+const key='italy-preview-packing-v1';
 const boxes=[...root.querySelectorAll('[data-packing-key]')];
 function read(){try{const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}}
 function counts(){document.getElementById('packingCount').textContent=boxes.filter(b=>b.checked).length+' / '+boxes.length+' 完了';root.querySelectorAll('.packingGroup').forEach(g=>{const bs=[...g.querySelectorAll('input')];g.querySelector('.packingGroupCount').textContent=bs.filter(b=>b.checked).length+' / '+bs.length;});}
