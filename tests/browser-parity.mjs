@@ -64,6 +64,9 @@ try{
  assert.equal(await page.locator('#restaurants .guideCity .guideCards details').count(),11);
  assert.equal(await page.locator('#packing .packingAll .packingGroup input').count(),71);
  assert.equal(await page.locator('#souvenirAccordions .souvenirRow').count(),77);
+ assert.equal(await page.locator('.souvenirRow > .souvenirItemInfo + .souvenirItemPrice').count(),77);
+ assert.equal(await page.locator('#culture article .cityMini').count(),3);
+ assert.equal(await page.locator('#basics .details>div').count(),10);
  await page.evaluate(()=>location.hash='souvenirs');await page.locator('.cityFilter[data-city="ナポリ"]').click();
  const shown=await page.locator('.souvenirRow:not([hidden])').count();assert(shown>0&&shown<77);
  await page.locator('#souvenirCollapse').click();assert.equal(await page.locator('.souvenirAccordion[open]').count(),0);

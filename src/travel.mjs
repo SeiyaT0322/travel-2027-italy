@@ -1,4 +1,4 @@
-import {splitExpense} from './expense.mjs?v=20270101-27';
+import {splitExpense} from './expense.mjs?v=20270101-28';
 export const CATS=["食事","飲み物","交通","宿泊","入園料","スパ","ツアー","両替","その他"];
 export const PEOPLE=["参加者A","参加者B","参加者C"];
 export function minor(value,currency){
