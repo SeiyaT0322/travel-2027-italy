@@ -1,0 +1,3 @@
+import {openDraft,replayCreate} from './outbox.mjs';
+export async function syncStored(storage,key,session,client,pass,now=Date.now(),cryptoApi=globalThis.crypto){const raw=storage.getItem(key);if(!raw)throw Error('保存待ちなし');const d=await openDraft(JSON.parse(raw),pass,cryptoApi);if(!session||session.expires<=now||session.url!==d.url)throw Error('接続先・認証を確認してください');await replayCreate(client,d.p);if(storage.getItem(key)!==raw)throw Error('保存待ちが変更されました');storage.removeItem(key);}
+export function eraseStored(storage,key,confirmErase){if(storage.getItem(key)&&!confirmErase())return false;storage.removeItem(key);return true;}
