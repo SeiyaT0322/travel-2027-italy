@@ -1,5 +1,5 @@
 name: Deploy Italy Pages
-# Trigger deployment from the latest dev/italy-mvp source (session and guide assistant 20261231-7)
+# Deploy the tested dev/morocco-direct-rebuild source after browser checks.
 on:
   push:
     branches: [main]
