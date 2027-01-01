@@ -41,7 +41,7 @@ function create(tag,content){const el=document.createElement(tag);el.textContent
 function googleLink(question){const a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent(question);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Googleでこの質問を検索する ↗';return a;}
 function showUnknown(question){out.replaceChildren();out.hidden=false;out.append(create('strong','登録されたQ&Aでは回答が見つかりませんでした'),create('p','質問の内容をGoogleで調べることができます。検索するかどうかは、下のリンクから選んでください。'),googleLink(question));}
 function showAnswer(item){out.replaceChildren();out.hidden=false;const a=document.createElement('a');a.href=item.link;a.textContent=item.link==='./login.html'?'保護ページで詳しく確認する →':'関連するページを見る →';out.append(create('strong',item.q),create('p',item.a),a);}
-function isFxQuestion(question){const q=norm(question);return /為替|交換レート|両替レート|ディルハム.*円|mad.*jpy|円.*mad|円換算|ディルハム.*レート|レート.*ディルハム/.test(q);}
+function isFxQuestion(question){const q=norm(question);return /為替|交換レート|両替レート|ユーロ.*円|mad.*jpy|円.*mad|円換算|ユーロ.*レート|レート.*ユーロ/.test(q);}
 async function showFx(question){
  out.replaceChildren();out.hidden=false;out.append(create('strong','最新の為替レートを確認しています…'));
  try{
@@ -50,7 +50,7 @@ async function showFx(question){
   const data=await response.json();
   const rate=Number(data.rate);if(!Number.isFinite(rate)||rate<=0)throw new Error('invalid rate');
   out.replaceChildren();
-  out.append(create('strong','イタリア・ディルハムの参考為替レート'),create('p','1 EUR ≈ '+rate.toFixed(2)+' 円 ／ 10 EUR ≈ '+(rate*10).toFixed(1)+' 円 ／ 100 EUR ≈ '+(rate*100).toFixed(0)+' 円'));
+  out.append(create('strong','イタリア・ユーロの参考為替レート'),create('p','1 EUR ≈ '+rate.toFixed(2)+' 円 ／ 10 EUR ≈ '+(rate*10).toFixed(1)+' 円 ／ 100 EUR ≈ '+(rate*100).toFixed(0)+' 円'));
   out.append(create('p','基準日：'+(data.date||'取得先の最新公表日')+'。Frankfurterの参考値です。現地の両替所・カード決済時のレートや手数料とは異なります。'));
   const source=document.createElement('a');source.href='https://frankfurter.dev/';source.target='_blank';source.rel='noopener noreferrer';source.textContent='為替データの提供元を見る ↗';out.append(source);
  }catch(_){out.replaceChildren();out.append(create('strong','最新レートを取得できませんでした'),create('p','為替サービスが一時的に利用できない可能性があります。必要な場合はGoogleで検索してください。'),googleLink(question));}
