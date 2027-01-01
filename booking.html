@@ -3,7 +3,7 @@
 'use strict';(async()=>{const cached=await MoroccoPrivateSession.read();const data=cached?.record;if(!data||!data.flights||!data.passengers){location.replace('./login.html'+location.hash)}else{
  const $=id=>document.getElementById(id),row=(k,v)=>{const e=document.createElement('div');e.className='row';const a=document.createElement('b'),b=document.createElement('span');a.textContent=k;b.textContent=v;e.append(a,b);return e};
  const t=data.tour;[['旅行会社',t.company],['コース',t.course],['ツアー名',t.title],['旅行日程',t.dates],['旅行代金',t.amount],['入金状況',t.payment],['申込金',t.deposit],['旅行会社の連絡先',t.contact],['メール',t.email]].forEach(([k,v])=>$('tour').append(row(k,v)));
- $('ref').append(row('カタール航空予約番号',data.airline_reservation_code));$('flightNote').textContent=data.flight_note||'';
+ $('ref').append(row('航空会社予約番号',data.airline_reservation_code));$('flightNote').textContent=data.flight_note||'';
  data.flights.forEach(f=>{const e=document.createElement('div');e.className='flight';e.id='flight-leg-'+data.flights.indexOf(f);const h=document.createElement('h3');h.textContent=f.date+'｜'+f.flight+'｜'+f.from+' → '+f.to;e.append(h);[['出発・到着',f.departure+' → '+f.arrival],['運航会社',f.operated_by],['機種',f.aircraft],['搭乗口', '当日確認（空港の出発案内・搭乗券）']].forEach(([k,v])=>e.append(row(k,v)));$('flights').append(e)});
  data.passengers.forEach(p=>{const tr=document.createElement('tr');[p.name,p.ticket,...p.seats].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});$('passengers').append(tr)});
  (data.contract_notes||[]).forEach(v=>{const p=document.createElement('p');p.textContent=v;$('contractNotes').append(p)});
