@@ -1,5 +1,5 @@
 name: Deploy Italy Pages
-# Deploy the tested dev/morocco-direct-rebuild source (f2fb56f4).
+# Deploy the tested dev/morocco-direct-rebuild source (98b8720c).
 on:
   push:
     branches: [main]
@@ -21,7 +21,7 @@ jobs:
       - name: Checkout Italy app branch
         uses: actions/checkout@v4
         with:
-          ref: f2fb56f4a1c8dfa28d1ba83e72639c411e44d5bf
+          ref: 98b8720cef1a4ba124f7de118f7c2bedf0838342
       - name: Verify JavaScript syntax and regression tests
         run: |
           for f in src/*.mjs; do node --check "$f" || exit 1; done
