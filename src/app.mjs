@@ -1,11 +1,11 @@
-import {metadata,withMeta,sharedRows,transfers,matchesSaved} from './expense-scope.mjs?v=20270101-26';
-import {setupAlbum} from './album.mjs?v=20270101-26';
-import {bookingCosts,importJournal} from './trip-tools.mjs?v=20270101-26';
-import {CATS,PEOPLE,payload,minor,displayMinor,totals,yenTotals,gasClient} from './travel.mjs?v=20270101-26';
+import {metadata,withMeta,sharedRows,transfers,matchesSaved} from './expense-scope.mjs?v=20270101-27';
+import {setupAlbum} from './album.mjs?v=20270101-27';
+import {bookingCosts,importJournal} from './trip-tools.mjs?v=20270101-27';
+import {CATS,PEOPLE,payload,minor,displayMinor,totals,yenTotals,gasClient} from './travel.mjs?v=20270101-27';
 import {bookingGroups, calendarDays, budgetEstimate, PACKING_GROUPS, PACKING_KEY, loadPacking, savePacking} from './guide.mjs?v=20261231-9';
 import {buildTimeline,minuteLabel,searchGuide,displayNames} from './timeline.mjs?v=20261231-9';
-import {readChecks,writeChecks,readTheme,writeTheme,newToken,readSession,writeSession,clearSession,validSession,readNames,writeNames,clearNames,SESSION_KEY} from './preferences.mjs?v=20270101-26';
-import {guideAnswer} from './assistant.mjs?v=20270101-26';
+import {readChecks,writeChecks,readTheme,writeTheme,newToken,readSession,writeSession,clearSession,validSession,readNames,writeNames,clearNames,SESSION_KEY} from './preferences.mjs?v=20270101-27';
+import {guideAnswer} from './assistant.mjs?v=20270101-27';
 import {hotelForDate,hasServerNames,stepDay,CITY_SPOTS,cityMapURL} from './dashboard.mjs?v=20270101-4';
 const $=id=>document.getElementById(id), node=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e;};
 const emptyTrip={days:[],bookings:[]};
@@ -48,8 +48,58 @@ function clock(){
 $('todayReset').onclick=()=>{todayIndex=null;clock();weather();};
 $('todayPrev').onclick=()=>{todayIndex=stepDay(calendarDays(trip.days),nowDate(),displayedDay,-1);clock();};
 $('todayNext').onclick=()=>{todayIndex=stepDay(calendarDays(trip.days),nowDate(),displayedDay,1);clock();};
-function bookingCard(b){const det=node('details','');det.className='guideCard';det.open=!!b.hotel;const head=node('summary','');if(b.hotel){det.className='guideCard hotelResearch hotelAccordion';const title=node('span',String(b.title||'').replace(/^宿泊｜/,''));title.className='hotelAccordionTitle';const date=node('span',String(b.detail||'').split('。')[0]);date.className='hotelAccordionDate';head.append(title,date);}else head.textContent=String(b.title||'');det.append(head);if(!b.hotel)det.append(node('p',String(b.detail||'')));if(b.hotel&&typeof b.hotel==='object'){const body=node('div','');body.className='guideBody hotelAccordionBody';body.append(node('p',String(b.detail||'')));const rows=node('div','');rows.className='hotelResearchRows';body.append(rows);for(const [key,label] of Object.entries({address:'所在地',amenities:'設備・備品',meals:'朝食・食事',luggage:'荷物預かり',check:'チェックイン・アウト',reviews:'公開口コミの傾向',checked:'確認根拠'})){if(b.hotel[key]){const f=node('div','');f.className='guideField';f.append(node('b',label),node('p',String(b.hotel[key])));rows.append(f);}}try{const u=new URL(b.hotel.source);if(u.protocol==='https:'&&!u.username&&!u.password){const link=node('a','公式情報 ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';link.className='guideLink';body.append(link);}}catch{}if(Array.isArray(b.hotel.amenityRows)&&b.hotel.amenityRows.length){const sub=node('details','');sub.className='guideCard hotelAmenities';sub.open=true;sub.append(node('summary','客室設備・アメニティ詳細（20項目）'),node('p','○ 掲載あり／△ 客室差・要確認／未確認。予約客室への保証ではありません。'));const dl=node('dl','');for(const r of b.hotel.amenityRows.slice(0,20)){if(!r||typeof r.label!=='string'||typeof r.value!=='string')continue;const row=node('div','');row.append(node('dt',r.label),node('dd',r.value));dl.append(row);}sub.append(dl);body.append(sub);}const review=node('div','');review.className='hotelReviewSummary';review.append(node('h4','宿泊者の口コミ'));const reviewGrid=node('div','');reviewGrid.className='hotelReviewGrid';review.append(reviewGrid);body.append(review);for(const [key,label] of [['reviewPositive','良い口コミ'],['reviewNegative','気になる口コミ・注意点']]){if(typeof b.hotel[key]==='string'){const f=node('div','');f.className='hotelReview '+(key==='reviewPositive'?'positive':'negative');f.append(node('h5',label),node('p',b.hotel[key]));reviewGrid.append(f);}}const links=node('div','');links.className='guideLinks hotelResearchLinks';const addLink=(label,url)=>{try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return;const l=node('a',label+' ↗');l.href=u.href;l.target='_blank';l.rel='noopener noreferrer';l.className='guideLink';links.append(l);}catch{}};if(b.hotel.address){const q=String(b.title)+' '+String(b.hotel.address);addLink('ホテル位置','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q));addLink('近隣スーパー','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('supermarket near '+b.hotel.address));}addLink('宿の公式サイト',b.hotel.officialSource);addLink('施設情報・写真・口コミ',b.hotel.bookingUrl);body.append(links);det.append(body);}return det;}
-function bookingSection(id,records){const target=$(id);target.replaceChildren();if(!api){target.append(node('p','旅行情報は未接続です。接続後に予約詳細を表示します。'));const link=node('a','旅行情報に接続する ↗');link.href='#connect';link.className='guideLink';target.append(link);return;}if(!records.length){target.append(node('p','該当する予約情報は未登録です。'));return;}for(const b of records)target.append(bookingCard(b));}
+const defaultAmenities=["浴槽","シャワー","バスタオル","フェイスタオル","ドライヤー","歯ブラシ・歯磨き粉","シャンプー","コンディショナー","ボディソープ・石鹸","カミソリ","スリッパ","パジャマ","電気ケトル","コーヒー・紅茶設備","冷蔵庫・ミニバー","無料飲料水","セーフティボックス","Wi-Fi","エアコン","暖房"];
+function stayDates(b){
+ const dates=[...String(b.detail||'').matchAll(/(?:(\d{4})[-/])?(\d{1,2})[\/月-](\d{1,2})日?/g)].slice(0,2);
+ return {key:dates.length?Number(dates[0][2])*100+Number(dates[0][3]):9999,
+  label:dates.map(m=>Number(m[2])+'/'+Number(m[3])).join(' 〜 ')};
+}
+function bookingCard(b,isStay=false){
+ if(!isStay&&!b.hotel){
+  const det=node('details','');det.className='guideCard';det.append(node('summary',b.title||''),node('p',b.detail||''));return det;
+ }
+ const det=$('hotelTemplate').content.firstElementChild.cloneNode(true);
+ const h=b.hotel||{},sel=s=>det.querySelector(s),put=(s,t)=>sel(s).textContent=t||'未確認';
+ const name=String(b.title||'').replace(/^宿泊｜/,'');
+ const city=h.city||(/Napoli|Naples|ナポリ/i.test(h.address)?'ナポリ':/\bRome\b|\bRoma\b|ローマ/i.test(h.address)?'ローマ':'');
+ put('.hotelAccordionTitle',name);
+ put('.hotelAccordionDate',[stayDates(b).label||'日付未確認',city].filter(Boolean).join('｜'));
+ put('.hotelContact',[h.address,h.phone&&'TEL: '+h.phone].filter(Boolean).join(' ／ ')||'所在地未確認');
+ put('.hotelResearchSub',b.detail);
+ const cols=det.querySelectorAll('.hotelResearchRows > div');
+ for(const [i,label,items] of [[0,'朝食・設備',[h.meals,h.amenities]],[1,'立地・集合',[h.access,h.check,h.luggage]]]){
+  cols[i].querySelector('b').textContent=label;
+  cols[i].querySelector('p').textContent=items.filter(Boolean).join(' ／ ')||(i?'チェックイン・荷物預かりは予約詳細を確認':'朝食・客室の条件は予約詳細を確認');
+ }
+ const [local,facilities,reviews]=det.querySelectorAll('.hotelResearchLinks');
+ function add(parent,label,url){
+  try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return;
+   if([...parent.children].some(x=>x.href===u.href))return;
+   const link=node('a',label+' ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';parent.append(link);
+  }catch{}
+ }
+ const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+ if(h.address){add(local,'ホテル位置',map(name+' '+h.address));add(local,'近隣スーパー',map('supermarket near '+h.address));add(local,'最寄り駅を検索',map('train stations near '+h.address));}
+ add(local,'施設情報',h.bookingUrl||h.source);
+ add(facilities,'宿の公式サイト',h.officialSource);add(facilities,'掲載情報',h.source);add(facilities,'設備・写真',h.bookingUrl);
+ add(reviews,'宿泊者の口コミ',h.bookingUrl||h.source);
+ const rows=Array.isArray(h.amenityRows)?h.amenityRows.filter(r=>r&&typeof r.label==='string'&&typeof r.value==='string'):[];
+ put('.hotelAmenities summary','客室設備・アメニティ詳細（'+(rows.length||20)+'項目）');
+ put('.hotelAmenities .hotelReviewNote','○＝掲載・報告あり、△＝客室差や情報の相違、未確認＝提供を確認できず。予約客室への保証ではありません。');
+ for(const r of rows.length?rows:defaultAmenities.map(label=>({label,value:'未確認'}))){
+  const row=node('div','');row.append(node('dt',r.label),node('dd',r.value||'未確認'));sel('dl').append(row);
+ }
+ put('.hotelAmenities .hotelReviewTip',h.checked||'必要な備品は予約した部屋の条件を確認してください。');
+ put('.hotelReviewSummary h4','宿泊者の口コミ');
+ put('.hotelReviewSummary .hotelReviewNote',h.reviews||'宿泊者の体験に基づく要約です。客室によって状況が異なります。');
+ for(const [key,title,value] of [['positive','良い口コミ',h.reviewPositive],['negative','気になる口コミ・注意点',h.reviewNegative]]){
+  put('.'+key+' h5',title);
+  for(const t of String(value||'未確認').split(/(?<=。)|\n/).filter(Boolean))sel('.'+key+' ul').append(node('li',t));
+ }
+ put('.hotelReviewSummary .hotelReviewTip','宿泊時の対策：'+(h.luggage||h.check||'到着時に鍵の受け取りと荷物を預けられる時間を確認してください。'));
+ return det;
+}
+function bookingSection(id,records){const target=$(id);target.replaceChildren();if(!api){target.append(node('p','旅行情報は未接続です。接続後に予約詳細を表示します。'));const link=node('a','旅行情報に接続する ↗');link.href='#connect';link.className='guideLink';target.append(link);return;}if(!records.length){target.append(node('p','該当する予約情報は未登録です。'));return;}const stays=id==='hotelList';const ordered=stays?[...records].sort((a,b)=>stayDates(a).key-stayDates(b).key):records;for(const b of ordered)target.append(bookingCard(b,stays));}
 function renderTimeline(){
  const root=$('timeline');root.replaceChildren();$('eventDetail').textContent='予定をタップすると時刻・根拠を表示します。';const data=buildTimeline(api?trip.days:[],timelineZone);const zoneLabel=timelineZone==='Asia/Tokyo'?'日本時間':'イタリア時間';
  $('timelineNote').textContent=zoneLabel+' ／ '+(api?'認証済み旅程':'未接続（実旅程は接続後）')+(data.rejected?' ／ 不正な時刻 '+data.rejected+'件を除外':'');
@@ -115,20 +165,20 @@ function renderTrip(){
     const dates=days.map(d=>d.date).filter(Boolean);
     summary.append(node('strong',days.length+'日間・予約'+trip.bookings.length+'件'));
     if(dates.length)summary.append(node('p',dates[0]+' 〜 '+dates[dates.length-1]));
-    const list=node('ol','');list.className='stayRoute';
+    const list=node('ol','');list.className='timeline';
     const nights=new Map();
     for(const [i,d] of days.entries()){
       const row=node('li',''),link=node('a',d.date.slice(5).replace('-','/')+'  '+d.title);
-      link.href='#travel-day-'+i;row.append(link);
+      row.className='timeday';link.replaceChildren(node('b',d.date.slice(5).replace('-','/')),node('span',d.title));link.href='#travel-day-'+i;row.append(link);
       const stays=hotelForDate(trip.bookings,d.date);
-      for(const b of stays){const name=b.title.replace(/^宿泊｜/,'');nights.set(name,(nights.get(name)||0)+1);row.append(node('small',name));}
+      for(const b of stays){const name=b.title.replace(/^宿泊｜/,'');nights.set(name,(nights.get(name)||0)+1);row.append(node('span',name));}
       list.append(row);
     }
     if(nights.size)summary.append(node('p',[...nights].map(([name,n])=>name+' '+n+'泊').join(' ／ ')));
     $('stayTimeline').replaceChildren(list);
   }else{summary.append(node('p','実際の旅行日・予約・移動順は認証後に表示します。以下は一般の地域ガイドです。'));}
   for(const [i,d] of days.entries()){
-    const det=node('details','');det.className='dayAccordion';det.id='travel-day-'+i;const head=node('summary',''),badge=node('span','DAY '+String(i+1).padStart(2,'0')),dayLabel=node('span',''),chevron=node('span','⌄');badge.className='dayBadge';dayLabel.className='dayAccLabel';dayLabel.append(node('b',d.title),node('small',d.date));chevron.className='accChevron';chevron.setAttribute('aria-hidden','true');head.append(badge,dayLabel,chevron);det.append(head);const body=node('div','');body.className='dayAccBody';det.append(body);const rawDay=trip.days.find(x=>x.date===d.date);const events=Array.isArray(rawDay?.events)?rawDay.events:[];const list=node('div','');list.className='dayEventList schedule';for(const e of events){const row=node('div','');row.className='entry';const time=node('div',String(e.start||'').slice(11,16)+(e.end?' – '+String(e.end).slice(11,16):''));time.className='time';const info=node('div',''),badgeLine=node('div',''),tag=node('span',e.status==='confirmed'?'確定・原本確認':'案内・未確定');badgeLine.className='badgeLine';tag.className='tag'+(e.status==='confirmed'?'':' proposal');badgeLine.append(tag);info.append(badgeLine,node('strong',e.title),node('p',e.note||'発着地現地時刻'));row.append(time,info);list.append(row);}if(!events.length)list.append(node('p','時刻未確定'));body.append(list,node('p',d.detail));for(const hotel of hotelForDate(trip.bookings,d.date)){const l=node('a','宿泊：'+hotel.title.replace(/^宿泊｜/,'')+' ↗');l.href='#hotels';l.className='guideLink';body.append(l);}$('dayList').append(det);
+    const det=node('details','');det.className='dayAccordion';det.id='travel-day-'+i;const head=node('summary',''),badge=node('span','DAY '+String(i+1).padStart(2,'0')),dayLabel=node('span',''),chevron=node('span','⌄');badge.className='dayBadge';dayLabel.className='dayAccLabel';dayLabel.append(node('b',d.title),node('small',d.date));chevron.className='accordionChevron';chevron.setAttribute('aria-hidden','true');head.append(badge,dayLabel,chevron);det.append(head);const body=node('div','');body.className='dayAccBody';det.append(body);const rawDay=trip.days.find(x=>x.date===d.date);const events=Array.isArray(rawDay?.events)?rawDay.events:[];const list=node('div','');list.className='schedule';for(const e of events){const row=node('div','');row.className='entry';const time=node('div',String(e.start||'').slice(11,16)+(e.end?' – '+String(e.end).slice(11,16):''));time.className='time';const info=node('div',''),badgeLine=node('div',''),tag=node('span',e.status==='confirmed'?'確定・原本確認':'案内・未確定');badgeLine.className='badgeLine';tag.className='tag'+(e.status==='confirmed'?'':' proposal');badgeLine.append(tag);info.append(badgeLine,node('strong',e.title),node('p',e.note||'発着地現地時刻'));row.append(time,info);list.append(row);}if(!events.length)list.append(node('p','時刻未確定'));const note=node('p',d.detail||'時刻は各地の現地時刻です。');note.className='dayNote';body.append(note,list);for(const hotel of hotelForDate(trip.bookings,d.date)){const l=node('a','宿泊：'+hotel.title.replace(/^宿泊｜/,'')+' ↗');l.href='#hotels';l.className='guideLink';body.append(l);}$('dayList').append(det);
     const box=node('article','');box.className='calendarCard';const label=node('small',d.date||'サンプル');const title=node('strong',d.title);const detail=node('p',d.detail);const go=node('a','日程詳細');go.className='guideLink';go.href='#'+det.id;go.addEventListener('click',()=>{det.open=true;});const raw=trip.days.find(x=>x.date===d.date);const timed=Array.isArray(raw?.events)?raw.events.length:0;box.append(label,title,node('small',timed?'時刻付き予定 '+timed+'件':'時刻未確定・日別概要あり'),detail,go);cal.append(box);
   }
   if(!days.length){cal.append(node('p',api?'日程は未登録です。':'接続すると実際の9日間の旅行日程を表示します。'));if(!api){const l=node('a','接続する');l.href='#connect';cal.append(l);}}

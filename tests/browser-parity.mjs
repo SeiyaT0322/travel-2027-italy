@@ -20,6 +20,16 @@ try{
    parts:['#topHeader > .wrap > .topInner > .topActions .placeLanguageSelect','#appHome > #todayCard > .todayTop','#todayCard .todayCarouselWrap .todayViewport .todayTrack .todaySlide','#todayCard .todayArrow','#appHome > .appTiles','#appHome > .appPhotoGrid > .appPhoto','.appBottomInner > a'].map(s=>document.querySelectorAll(s).length)
  }));
  const supportCounts=()=>page.evaluate(()=>['#sliders input[type=range]','#checks input','#progressBar','#hotel-packing-advice li','#cultureContent'].map(s=>document.querySelectorAll(s).length));
+ const structure=()=>page.evaluate(()=>{
+ const parts=(root,selector)=>Array.from(root.querySelector(selector).children,e=>e.localName+'.'+e.className);
+ const card=document.querySelector('#hotels .hotelAccordion');
+ return {closed:!card.open,amenitiesOpen:card.querySelector('.hotelAmenities').open,head:parts(card,'summary'),body:parts(card,'.hotelAccordionBody'),amenities:parts(card,'.hotelAmenities'),reviews:parts(card,'.hotelReviewSummary'),review:parts(card,'.hotelReview.positive'),rows:card.querySelectorAll('.hotelResearchRows>div').length,panels:document.querySelectorAll('#hotels > .panel').length,
+  guides:['facilities','restaurants'].map(id=>{const parent=document.getElementById(id);return [parts(parent,'.guideCard>summary'),parent.querySelector('.guideCard').open]}),
+  day:parts(document,'#allDays .dayAccordion > summary'),dayStart:document.querySelector('#allDays .dayAccordion .dayAccBody').firstElementChild.className};
+ });
+ const compareSections=()=>page.evaluate(()=>Object.fromEntries(['summary','flights','hotels','schedule','days','basics','culture','facilities','restaurants','souvenirs','packing','tour-included'].map(id=>[id,[...new Set([...document.querySelectorAll('#'+id+' [class]')].flatMap(e=>Array.from(e.classList)))]])));
+ const referenceSections=await compareSections();
+ const originalStructure=await structure();
  const originalSupport=await supportCounts();
  const original=await shellSnapshot();assert.equal(original.tiles.length,12);assert.equal(original.photos.length,4);
  const routes=['home','itinerary','reservations','flights','rail','hotels','booking','summary','schedule','days','basics','culture','facilities','restaurants','souvenirs','packing','tour-included','register','overview','guideSearch','journal','connect'];
@@ -78,7 +88,15 @@ try{
  assert.equal(await page.locator('input[name=payerChoice]:checked').inputValue(),'2');await page.locator('#cancel').click();
  assert.equal(await page.locator('input[name=currencyChoice]:checked').inputValue(),'EUR');
  console.log('EXPENSE PICKERS PASS: third payer, category, currency, edit and cancel');
- await page.evaluate(()=>location.hash='journal');await page.locator('#journalForm').waitFor();await page.locator('#journalEvents').fill('Synthetic diary');await page.locator('#journalForm button[type=submit]').click();assert((await page.locator('#journalStatus').textContent()).includes('下書き'));await page.locator('#journalDate').selectOption({index:1});await page.locator('#journalDate').selectOption({index:0});assert.equal(await page.locator('#journalEvents').inputValue(),'Synthetic diary');await page.evaluate(()=>location.hash='hotels');await page.locator('#hotelList details').first().waitFor();assert((await page.locator('#hotelList').textContent()).includes('TEST HOTEL'));assert.equal(await page.locator('#hotelList dl dt:visible').count(),20);assert.equal(await page.locator('#hotelList .hotelAccordion').count(),1);assert.equal(await page.locator('#hotelList .hotelReviewGrid').count(),1);assert(await page.locator('#hotelList').getByText('TEST POSITIVE',{exact:true}).isVisible());assert(await page.locator('#hotelList').getByText('TEST NEGATIVE',{exact:true}).isVisible());
+ await page.evaluate(()=>location.hash='journal');await page.locator('#journalForm').waitFor();await page.locator('#journalEvents').fill('Synthetic diary');await page.locator('#journalForm button[type=submit]').click();assert((await page.locator('#journalStatus').textContent()).includes('下書き'));await page.locator('#journalDate').selectOption({index:1});await page.locator('#journalDate').selectOption({index:0});assert.equal(await page.locator('#journalEvents').inputValue(),'Synthetic diary');await page.evaluate(()=>location.hash='hotels');await page.locator('#hotelList details').first().waitFor();assert((await page.locator('#hotelList').textContent()).includes('TEST HOTEL'));const actualSections=await compareSections();
+ for(const [id,classes] of Object.entries(referenceSections))console.log('SECTION AUDIT '+id+' '+classes.filter(x=>!actualSections[id].includes(x)).join(','));
+ assert.deepEqual(await structure(),originalStructure,'Morocco lodging body, nested amenities, review blocks, guide headings and daily details');
+ assert.equal(await page.locator('#hotelList dl dt:visible').count(),0);
+ await page.locator('#hotelList .hotelAccordion > summary').first().click();
+ assert.equal(await page.locator('#hotelList dl dt:visible').count(),20);
+ await page.locator('#hotelList .hotelAmenities > summary').first().click();assert.equal(await page.locator('#hotelList dl dt:visible').count(),0);
+ await page.locator('#hotelList .hotelAmenities > summary').first().click();assert.equal(await page.locator('#hotelList dl dt:visible').count(),20);
+ console.log('HOTEL STRUCTURE PASS');assert.equal(await page.locator('#hotelList .hotelAccordion').count(),1);assert.equal(await page.locator('#hotelList .hotelReviewGrid').count(),1);assert(await page.locator('#hotelList').getByText('TEST POSITIVE',{exact:true}).isVisible());assert(await page.locator('#hotelList').getByText('TEST NEGATIVE',{exact:true}).isVisible());
  await page.evaluate(()=>location.hash='booking');await page.locator('#bookingCosts').waitFor();
  assert.match(await page.locator('#bookingCosts').textContent(),/17\.50/);
  await page.locator('#bookingCosts button').last().click();assert(await page.locator('#bookingList > details').last().evaluate(x=>x.open));
