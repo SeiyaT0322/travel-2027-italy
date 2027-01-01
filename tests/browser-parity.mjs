@@ -49,7 +49,7 @@ try{
  assert.match(await page.locator('.hero .pillrow').textContent(),/ローマ/);
  assert.deepEqual((await page.locator('.appBottom a').allTextContents()).map(x=>x.trim()),baseline.map(x=>x.trim()),'bottom tab labels');
  await page.locator('#todayWeather .weatherTile').first().waitFor();assert.equal(await page.locator('#todayWeather .weatherTile').count(),3);
- for(const id of routes){await page.evaluate(id=>location.hash=id,id);await page.waitForTimeout(100);assert(await page.locator('main.page > section:visible').count()>0,'Italy route '+id);console.log('ITALY route '+id+' '+JSON.stringify(await layout()));}
+ for(const id of routes){await page.evaluate(id=>location.hash=id,id);await page.waitForTimeout(100);assert(await page.locator('main.page > section:visible').count()>0,'Italy route '+id);const size=await layout();assert(size.viewport<=393&&size.body<=393,'Overflow '+id+' '+JSON.stringify(size));console.log('ITALY route '+id+' '+JSON.stringify(await layout()));}
  assert.equal(await page.locator('#facilities .guideCity .guideCards details').count(),19);
  assert.equal(await page.locator('#restaurants .guideCity .guideCards details').count(),11);
  assert.equal(await page.locator('#packing .packingAll .packingGroup input').count(),71);
@@ -158,6 +158,7 @@ try{
  const parityRoutes=['itinerary','reservations','flights','hotels','rail','booking','tour-included','basics','culture','facilities','restaurants','souvenirs','packing','journal','guideSearch','register','overview','print-guide'];
  for(const route of parityRoutes){
   await page.evaluate(hash=>location.hash=hash,route);await page.waitForTimeout(80);
+  if(route==='itinerary'){const size=await layout();assert(size.viewport<=393&&size.body<=393,'Connected itinerary overflow '+JSON.stringify(size));assert(await page.locator('#timeline').evaluate(el=>el.scrollWidth>el.clientWidth));}
   const sections={itinerary:'schedule',reservations:'appReservations',register:'expense',overview:'expense'};
   if(route==='print-guide'){
    await page.evaluate(()=>location.hash='home');await page.locator('#appHome').waitFor();

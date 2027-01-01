@@ -93,3 +93,6 @@ Restore Morocco expense completion dialog and live split preview using the Italy
 
 ## 20270101-25
 原本 travel-2026-morocco@75c4d83aec018c577aa40d8f7df44566239100d4 から画面再構築。旧版は archive/italy-20270101-24 に保全。イタリア用掲載情報、既存GAS、端末保存、3人精算を継承。原本の個人情報・接続先は除外。
+
+## 20270101-26
+25版公開 run 53132847002。日別概要を時刻表用の最小幅から分離。原本の種別色を適用し、全公開画面と認証後日程の393px幅を検査。

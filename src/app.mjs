@@ -1,11 +1,11 @@
-import {metadata,withMeta,sharedRows,transfers,matchesSaved} from './expense-scope.mjs?v=20270101-25';
-import {setupAlbum} from './album.mjs?v=20270101-25';
-import {bookingCosts,importJournal} from './trip-tools.mjs?v=20270101-25';
-import {CATS,PEOPLE,payload,minor,displayMinor,totals,yenTotals,gasClient} from './travel.mjs?v=20270101-25';
+import {metadata,withMeta,sharedRows,transfers,matchesSaved} from './expense-scope.mjs?v=20270101-26';
+import {setupAlbum} from './album.mjs?v=20270101-26';
+import {bookingCosts,importJournal} from './trip-tools.mjs?v=20270101-26';
+import {CATS,PEOPLE,payload,minor,displayMinor,totals,yenTotals,gasClient} from './travel.mjs?v=20270101-26';
 import {bookingGroups, calendarDays, budgetEstimate, PACKING_GROUPS, PACKING_KEY, loadPacking, savePacking} from './guide.mjs?v=20261231-9';
 import {buildTimeline,minuteLabel,searchGuide,displayNames} from './timeline.mjs?v=20261231-9';
-import {readChecks,writeChecks,readTheme,writeTheme,newToken,readSession,writeSession,clearSession,validSession,readNames,writeNames,clearNames,SESSION_KEY} from './preferences.mjs?v=20270101-25';
-import {guideAnswer} from './assistant.mjs?v=20270101-25';
+import {readChecks,writeChecks,readTheme,writeTheme,newToken,readSession,writeSession,clearSession,validSession,readNames,writeNames,clearNames,SESSION_KEY} from './preferences.mjs?v=20270101-26';
+import {guideAnswer} from './assistant.mjs?v=20270101-26';
 import {hotelForDate,hasServerNames,stepDay,CITY_SPOTS,cityMapURL} from './dashboard.mjs?v=20270101-4';
 const $=id=>document.getElementById(id), node=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e;};
 const emptyTrip={days:[],bookings:[]};
@@ -56,6 +56,7 @@ function renderTimeline(){
  for(const b of document.querySelectorAll('[data-timeline-zone]'))b.setAttribute('aria-pressed',String(b.dataset.timelineZone===timelineZone));
  if(!data.dates.length){root.append(node('p',api?'時刻表は未登録です。':'旅行情報に接続するとカレンダーが表示されます。'));if(!api){const l=node('a','接続する');l.href='#connect';root.append(l);}return;}
  const frame=node('div','');frame.id='calendarGrid';frame.className='calendarGrid';frame.style.minWidth=(55+data.dates.length*132)+'px';
+ const color={flight:'#2c6966',train:'#2c6966',car:'#2c6966',tour:'#586aa3',meal:'#9d7b47',stay:'#837271',free:'#b3a58d'};
  const slot=38,startHour=0,height=slot*24;
  const head=document.createElement('div');head.className='calendarHead';
  const label=document.createElement('div');label.className='calendarCorner';label.textContent='時刻';
@@ -68,7 +69,7 @@ function renderTimeline(){
  for(let h=startHour;h<=24;h+=2){const mark=document.createElement('span');mark.style.top=((h-startHour)*slot-8)+'px';mark.textContent=String(h).padStart(2,'0')+':00';hours.append(mark)}grid.append(hours);
  for(const d of displayDates){
   const day=document.createElement('div');day.className='calendarDay';day.style.height=height+'px';
- const col=day,date=d;const events=data.events.filter(e=>e.date===date);if(!events.length){const n=node('small','時刻未確定');n.className='timeEmpty';col.append(n);}for(const event of events){const box=node('button','');box.type='button';box.className='calendarEvent timeEvent '+event.status+' '+event.kind+(event.point?' timePoint':'');box.style.top=(event.from/1440*100)+'%';box.style.height=event.point?'auto':Math.max(2,(event.to-event.from)/1440*100)+'%';box.append(node('small',minuteLabel(event.from)+(event.point?'': ' – '+minuteLabel(event.to))),node('strong',event.title));box.onclick=()=>{$('eventDetail').textContent=event.title+' ／ '+event.startLabel+(event.endLabel?' → '+event.endLabel:'（終了時刻未確認）')+' ／ '+event.note;};col.append(box);}grid.append(col);}frame.append(grid);root.append(frame);
+ const col=day,date=d;const events=data.events.filter(e=>e.date===date);if(!events.length){const n=node('small','時刻未確定');n.className='timeEmpty';col.append(n);}for(const event of events){const box=node('button','');box.type='button';box.className='calendarEvent timeEvent '+event.status+' '+event.kind+(event.point?' timePoint':'');box.style.background=color[event.kind]||color[event.status==='available'?'free':'tour'];box.style.top=(event.from/1440*100)+'%';box.style.height=event.point?'auto':Math.max(2,(event.to-event.from)/1440*100)+'%';box.append(node('small',minuteLabel(event.from)+(event.point?'': ' – '+minuteLabel(event.to))),node('strong',event.title));box.onclick=()=>{$('eventDetail').textContent=event.title+' ／ '+event.startLabel+(event.endLabel?' → '+event.endLabel:'（終了時刻未確認）')+' ／ '+event.note;};col.append(box);}grid.append(col);}frame.append(grid);root.append(frame);
 
 }
 for(const b of document.querySelectorAll('[data-timeline-zone]'))b.addEventListener('click',()=>{timelineZone=b.dataset.timelineZone;renderTimeline();});
