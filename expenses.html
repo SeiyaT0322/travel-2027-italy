@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://api.open-meteo.com; form-action 'none'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ja"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#a32d3c"><title>旅行の支出管理｜MOROCCO / 2026</title>
 <style>
 :root{--ink:#302b27;--muted:#76695f;--line:#e5d8c8;--bg:#f7f1e9;--paper:#fffdf9;--accent:#835039;--red:#a83d38}
@@ -107,7 +107,7 @@
 .payerPicker{min-width:0}.payerPicker input{padding:0!important;border:0!important}.payerPicker span{font-size:14px}
 .settlementStats{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);color:var(--ink);font-size:13px}.settlementStats h3{font-size:16px;margin:0 0 8px}.settlementStats .summaryRow{gap:8px}.settlementStats .summaryRow strong{white-space:nowrap}.settlementTransfer{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;gap:4px;text-align:center}.settlementTransfer strong{font-size:20px;color:var(--accent)}.settlementStats .hint{margin:8px 0 0}
 </style><link rel="stylesheet" href="./morocco-theme.css?v=20261210-3"><link rel="stylesheet" href="./app-shell.css?v=3"><meta name="morocco-release" content="20261226-19"></head><body class="page-expenses appShell">
-<header class="top"><div class="wrap toprow"><a class="brand homeLink" href="./index.html" aria-label="ホームに戻る"><svg class="moroccoFlag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" role="img" aria-label="モロッコ国旗"><rect width="60" height="40" fill="#c1272d"/><path d="M30 10 L35.88 28.09 L20.49 16.91 L39.51 16.91 L24.12 28.09 Z" fill="none" stroke="#006233" stroke-width="1.6" stroke-linejoin="miter"/></svg>MOROCCO / 2026</a><a class="link" href="./index.html">← 旅のしおりへ戻る</a></div></header>
+<header class="top"><div class="wrap toprow"><a class="brand homeLink" href="./index.html" aria-label="ホームに戻る"><svg class="moroccoFlag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" role="img" aria-label="イタリア国旗"><rect width="60" height="40" fill="#c1272d"/><path d="M30 10 L35.88 28.09 L20.49 16.91 L39.51 16.91 L24.12 28.09 Z" fill="none" stroke="#006233" stroke-width="1.6" stroke-linejoin="miter"/></svg>MOROCCO / 2026</a><a class="link" href="./index.html">← 旅のしおりへ戻る</a></div></header>
 <main class="wrap">
 <div class="heading"><h1>旅の支出管理</h1></div>
 <div class="tabs" role="tablist"><button id="tabRegister" type="button" role="tab" aria-selected="true">支出を登録</button><button id="tabOverview" type="button" role="tab" aria-selected="false">支出を確認</button></div>
@@ -117,28 +117,28 @@
 <h2 id="formTitle">新しい支出を登録</h2>
 <form id="expenseForm">
 <div class="formGrid">
-<div class="field"><label id="payerLabel">支払者 *</label><div class="currencyPicker payerPicker" role="radiogroup" aria-labelledby="payerLabel"><label><input id="payer参加者A" type="radio" name="payerChoice" value="参加者A" required><span>参加者A</span></label><label><input type="radio" name="payerChoice" value="参加者B" required><span>参加者B</span></label></div></div>
-<div class="field wide"><label>計上区分 *</label><div class="currencyPicker" role="radiogroup" aria-label="計上区分"><label><input type="radio" name="expenseScope" value="精算対象" checked><span>精算対象</span></label><label><input type="radio" name="expenseScope" value="個人支出"><span>個人支出</span></label></div><p class="hint">個人支出は集計・精算から除外します。</p></div><div class="field"><label for="spendDate">日付 *</label><div class="jpDate"><input id="spendDate" type="date" lang="ja" required><span id="spendDateDisplay" aria-hidden="true"></span></div></div>
-<div class="field wide"><label for="category">費目 *</label><select id="category" required class="srCategory"><option>食事</option><option>交通</option><option>お土産</option><option>入園料</option><option>スパ</option><option>ツアー</option><option>両替</option><option value="チケット" hidden>チケット（旧費目）</option><option>その他</option><option>宿泊</option></select>
+<div class="field"><label id="payerLabel">支払者 *</label><div class="currencyPicker payerPicker" role="radiogroup" aria-labelledby="payerLabel"><label><input id="payer参加者A" type="radio" name="payerChoice" value="参加者A" required><span>参加者A</span></label><label><input type="radio" name="payerChoice" value="参加者B" required><span>参加者B</span></label><label><input type="radio" name="payerChoice" value="参加者C" required><span>参加者C</span></label></div></div>
+<div class="field"><label for="spendDate">日付 *</label><div class="jpDate"><input id="spendDate" type="date" lang="ja" required><span id="spendDateDisplay" aria-hidden="true"></span></div></div>
+<div class="field wide"><label for="category">費目 *</label><select id="category" required class="srCategory"><option>食事</option><option>交通</option><option>飲み物</option><option>入園料</option><option>スパ</option><option>ツアー</option><option>両替</option><option value="チケット" hidden>チケット（旧費目）</option><option>その他</option><option>宿泊</option></select>
 <div id="categoryChoices" class="categoryChoices" aria-label="費目を選ぶ">
-<button type="button" class="categoryChoice" data-category="食事"><span class="symbol" aria-hidden="true">🍽</span> 食事</button><button type="button" class="categoryChoice" data-category="交通"><span class="symbol" aria-hidden="true">🚕</span> 交通</button><button type="button" class="categoryChoice" data-category="お土産"><span class="symbol" aria-hidden="true">🛍</span> お土産</button><button type="button" class="categoryChoice" data-category="入園料"><span class="symbol" aria-hidden="true">🎟</span> 入園料</button><button type="button" class="categoryChoice" data-category="宿泊"><span class="symbol" aria-hidden="true">🏨</span> 宿泊</button><button type="button" class="categoryChoice" data-category="スパ"><span class="symbol" aria-hidden="true">🧖</span> スパ</button><button type="button" class="categoryChoice" data-category="ツアー"><span class="symbol" aria-hidden="true">🧭</span> ツアー</button><button type="button" class="categoryChoice" data-category="両替"><span class="symbol" aria-hidden="true">💱</span> 両替</button><button type="button" class="categoryChoice" data-category="その他"><span class="symbol" aria-hidden="true">⋯</span> その他</button>
+<button type="button" class="categoryChoice" data-category="食事"><span class="symbol" aria-hidden="true">🍽</span> 食事</button><button type="button" class="categoryChoice" data-category="交通"><span class="symbol" aria-hidden="true">🚕</span> 交通</button><button type="button" class="categoryChoice" data-category="飲み物"><span class="symbol" aria-hidden="true">🛍</span> 飲み物</button><button type="button" class="categoryChoice" data-category="入園料"><span class="symbol" aria-hidden="true">🎟</span> 入園料</button><button type="button" class="categoryChoice" data-category="宿泊"><span class="symbol" aria-hidden="true">🏨</span> 宿泊</button><button type="button" class="categoryChoice" data-category="スパ"><span class="symbol" aria-hidden="true">🧖</span> スパ</button><button type="button" class="categoryChoice" data-category="ツアー"><span class="symbol" aria-hidden="true">🧭</span> ツアー</button><button type="button" class="categoryChoice" data-category="両替"><span class="symbol" aria-hidden="true">💱</span> 両替</button><button type="button" class="categoryChoice" data-category="その他"><span class="symbol" aria-hidden="true">⋯</span> その他</button>
 </div></div>
-<div class="field wide"><label for="amount">金額 *</label><div class="inline"><input id="amount" type="number" step="0.01" min="0.01" required placeholder="例：250"><div class="currencyPicker" role="radiogroup" aria-label="通貨を選択"><label><input type="radio" name="currencyChoice" value="MAD" checked><span>MAD 現地通貨</span></label><label><input type="radio" name="currencyChoice" value="JPY"><span>JPY 日本円</span></label></div><select id="currency" class="srCategory" tabindex="-1" aria-hidden="true"><option value="MAD">MAD</option><option value="JPY">JPY</option></select></div><p class="hint" id="rateHint">MADは登録時の参考為替レートを自動取得・固定保存します。</p></div>
-<div class="field wide" id="splitFields"><label>負担方法</label><div class="currencyPicker"><label><input type="radio" name="splitChoice" value="half" checked><span>折半</span></label><label><input type="radio" name="splitChoice" value="custom"><span>個別負担</span></label></div><div id="customSplit" hidden><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div><label for="参加者AShare">参加者Aの負担額</label><input id="参加者AShare" type="number" step="0.01" min="0" placeholder="例：600" style="width:100%;min-width:0"></div><div><label for="参加者BShare">参加者Bの負担額</label><input id="参加者BShare" type="number" step="0.01" min="0" placeholder="例：400" style="width:100%;min-width:0"></div></div><p class="hint">支払金額と同じ通貨で、両方の金額を入力してください。</p><p id="splitPreview" class="hint" aria-live="polite"></p></div></div><div class="field wide"><label for="receiptPhoto">レシート写真（任意）</label><input id="receiptPhoto" type="file" accept="image/*"><p class="hint" id="receiptStatus">撮影・画像選択後にAIで読み取り、入力欄に反映します。写真は登録時にGoogle Driveへ保存します。</p><img id="receiptPreview" alt="レシートのプレビュー" hidden style="max-width:180px;max-height:220px;object-fit:contain"><label id="receiptRemoveLabel" hidden><input type="checkbox" id="removeReceipt"> 保存済みの写真を削除する</label></div><div class="field wide"><label for="memo">メモ（任意）</label><textarea id="memo" maxlength="400" placeholder="例：ランチ、タクシー、スークでのお土産"></textarea></div>
+<div class="field wide"><label for="amount">金額 *</label><div class="inline"><input id="amount" type="number" step="0.01" min="0.01" required placeholder="例：250"><div class="currencyPicker" role="radiogroup" aria-label="通貨を選択"><label><input type="radio" name="currencyChoice" value="EUR" checked><span>EUR 現地通貨</span></label><label><input type="radio" name="currencyChoice" value="JPY"><span>JPY 日本円</span></label></div><select id="currency" class="srCategory" tabindex="-1" aria-hidden="true"><option value="EUR">EUR</option><option value="JPY">JPY</option></select></div><p class="hint" id="rateHint">EURは登録時の参考為替レートを自動取得・固定保存します。</p></div>
+<div class="field wide" id="splitFields"><label>負担方法</label><div class="currencyPicker"><label><input type="radio" name="splitChoice" value="equal" checked><span>3人均等</span></label><label><input type="radio" name="splitChoice" value="custom"><span>個別負担</span></label></div><div id="customSplit" hidden><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div><label for="参加者AShare">参加者Aの負担額</label><input id="参加者AShare" type="number" step="0.01" min="0" placeholder="例：600" style="width:100%;min-width:0"></div><div><label for="参加者BShare">参加者Bの負担額</label><input id="参加者BShare" type="number" step="0.01" min="0" placeholder="例：400" style="width:100%;min-width:0"></div><div><label for="参加者CShare">参加者Cの負担額</label><input id="参加者CShare" type="number" step="0.01" min="0" style="width:100%;min-width:0"></div></div><p class="hint">支払金額と同じ通貨で、3人の金額を入力してください。</p><p id="splitPreview" class="hint" aria-live="polite"></p></div></div><div class="field wide"><label for="memo">メモ（任意）</label><textarea id="memo" maxlength="400" placeholder="例：ランチ、タクシー、スークでの飲み物"></textarea></div>
 </div><div class="actions formActions"><button id="submitExpense" class="primary" type="submit">支出を登録する</button><button id="cancelEdit" class="secondary" type="button" hidden>編集をキャンセル</button></div>
 </form>
 </section>
 <section id="overviewPanel" hidden>
 <div class="card"><div class="sectionHeading"><h2>集計条件</h2><button class="secondary" type="button" id="reload">↻ 最新に更新</button></div><div class="filters">
-<div class="field"><label for="filterPeriod">期間</label><select id="filterPeriod"><option value="all">全期間</option><option value="today">今日</option><option value="trip">旅行期間（12/19〜26）</option></select></div>
+<div class="field"><label for="filterPeriod">期間</label><select id="filterPeriod"><option value="all">全期間</option><option value="today">今日</option><option value="trip">旅行期間（2/24〜3/4）</option></select></div>
 <div class="field"><label for="filterPayer">支払者</label><select id="filterPayer"><option value="all">全員</option></select></div>
 <div class="field"><label for="filterCategory">費目</label><select id="filterCategory"><option value="all">すべて</option></select></div>
 <button class="secondary" id="clearFilters" type="button">絞り込み解除</button>
 </div></div>
 <div class="metrics" aria-label="支出サマリ">
-<div class="metric"><small>今日の支出・現地通貨</small><strong id="todayMad">0 MAD</strong><em id="todayMadCount">0件｜MADで支払った分</em></div>
+<div class="metric"><small>今日の支出・現地通貨</small><strong id="todayMad">0 EUR</strong><em id="todayMadCount">0件｜EURで支払った分</em></div>
 <div class="metric"><small>今日の支出・日本円</small><strong id="todayYen">¥0</strong><em id="todayYenCount">0件｜全通貨を円換算</em></div>
-<div class="metric"><small>全期間の支出・現地通貨</small><strong id="totalMad">0 MAD</strong><em id="totalMadCount">0件｜MADで支払った分</em></div>
+<div class="metric"><small>全期間の支出・現地通貨</small><strong id="totalMad">0 EUR</strong><em id="totalMadCount">0件｜EURで支払った分</em></div>
 <div class="metric"><small>全期間の支出・日本円</small><strong id="totalYen">¥0</strong><em id="totalYenCount">0件｜全通貨を円換算</em></div>
 </div>
 <div class="charts">
@@ -149,269 +149,30 @@
 <div class="card"><div class="sectionHeading"><h2>登録一覧</h2></div><p class="hint">編集・削除できます。削除済みの支出は集計に含まれません。</p><div id="entries" class="empty">まだ支出はありません。</div></div>
 </section>
 <details id="settings"><summary>接続設定・利用者の認証</summary><div class="card">
-<div class="field"><label for="endpoint">支出管理WorkerのURL</label><input id="endpoint" type="url" placeholder="https://preview-disabled.invalid"><p class="hint">Cloudflareで支出管理用Workerを作成後、URLを入力してください。URLのみ端末に保存されます。</p></div>
-<div class="field"><label for="accessKey">アクセスキー（支出管理専用）</label><input id="accessKey" type="password" autocomplete="off" placeholder="Cloudflareに設定したアクセスキー"><p class="hint">接続成功後、このブラウザにアクセスキーを最長7日間保持します。共有端末ではログアウトしてください。GitHubには保存しません。</p></div>
+<div class="field"><label for="endpoint">支出管理GASのURL</label><input id="endpoint" type="url" placeholder=""><p class="hint">既存イタリア専用GASのウェブアプリURLを入力してください。</p></div>
+<div class="field"><label for="accessKey">アクセスキー（支出管理専用）</label><input id="accessKey" type="password" autocomplete="off" placeholder="既存GASの接続キー"><p class="hint">接続キーはこの画面のメモリにのみ保持します。再読み込み後は再接続してください。</p></div>
 <div class="actions"><button class="primary" id="connect" type="button">接続して一覧を読み込む</button><button class="secondary" id="disconnect" type="button">ログアウト</button></div>
 </div></details>
 <p class="footer">円換算は参考レートです。実際のカード利用明細と差が生じる場合があります。</p>
 <dialog id="expenseSuccess" class="successDialog" aria-labelledby="successTitle" aria-describedby="successDescription"><div class="successMark" aria-hidden="true">✓</div><h2 id="successTitle">登録が完了しました</h2><p id="successDescription">支出をスプレッドシートに保存しました。</p><div class="successActions"><button class="primary" id="continueRegister" type="button">続けて登録する</button><button class="secondary" id="viewAfterSave" type="button">支出を確認する</button></div></dialog>
 </main>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id),trip='モロッコ2026';
-const categories=['食事','交通','お土産','入園料','宿泊','スパ','ツアー','両替','その他','チケット'];
-let items=[],editing=null,busy=false,loadVersion=0,splitReady=false;
-const currency=new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY',maximumFractionDigits:0});
-function dateLocal(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=t=>parts.find(p=>p.type===t)?.value||'';return get('year')+'-'+get('month')+'-'+get('day');}
-function placeSettings(connected){
- const settings=$('settings');
- if(connected){$('overviewPanel').after(settings);}
- else{$('connectionStatus').after(settings);}
-}
-function showStatus(s,type=''){
- const el=$('connectionStatus');
- if(type==='ok'){el.textContent='';el.hidden=true;placeSettings(true);return;}
- el.hidden=false;el.textContent=s;el.className='status '+type;placeSettings(false);
-}
-const REMEMBER_KEY='italy-preview-expense-remember-v1', LEGACY_KEY='italy-preview-expense-key', REMEMBER_MS=7*24*60*60*1000;
-let remembered=null, authEpoch=0;
-function forgetAuth(){splitReady=false;remembered=null;try{localStorage.removeItem(REMEMBER_KEY);}catch(_){}try{sessionStorage.removeItem(LEGACY_KEY);}catch(_){}}
-function restoreAuth(){try{const raw=localStorage.getItem(REMEMBER_KEY);if(raw){const v=JSON.parse(raw);if(typeof v.key==='string'&&v.key&&Number.isFinite(v.expires)&&v.expires>Date.now()&&v.expires<=Date.now()+REMEMBER_MS){remembered=v;return v.key;}forgetAuth();return '';}}catch(_){forgetAuth();return '';}try{return sessionStorage.getItem(LEGACY_KEY)||'';}catch(_){return '';}}
-function rememberAuth(key){if(!key)return;remembered={key,expires:Date.now()+REMEMBER_MS};try{localStorage.setItem(REMEMBER_KEY,JSON.stringify(remembered));}catch(_){try{sessionStorage.setItem(LEGACY_KEY,key);}catch(_){}}}
-function expireAuth(){if(remembered&&remembered.expires<=Date.now()){++authEpoch;++loadVersion;forgetAuth();$('accessKey').value='';items=[];render();showStatus('認証の有効期限が切れました。再接続してください。');$('settings').open=true;return true;}return false;}
-function config(){throw Error('試験版：外部データ接続は停止中');if(expireAuth())throw Error('認証の有効期限が切れました');const url=$('endpoint').value.trim().replace(/\/+$/,'');if(url!=="https://preview-disabled.invalid")throw Error('接続先を新しい公式URLに設定してください');const key=$('accessKey').value.trim();if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/i.test(url))throw Error('接続先はCloudflare Workersの https://preview-disabled.invalid URLを指定してください');if(!key)throw Error('アクセスキーを入力してください');return {url,key};}
-// Durable outbox; no access keys are stored in it.
-let outboxDb, syncing=false;
-function openOutbox(){if(!outboxDb)outboxDb=new Promise((resolve,reject)=>{const req=indexedDB.open('italy-preview-expense-outbox',1);req.onupgradeneeded=()=>req.result.createObjectStore('pending',{keyPath:'clientId'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});return outboxDb;}
-async function outbox(mode,fn){const db=await openOutbox();return new Promise((resolve,reject)=>{const tx=db.transaction('pending',mode),store=tx.objectStore('pending'),req=fn(store);tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
-const pendingAll=()=>outbox('readonly',s=>s.getAll());
-const pendingPut=p=>outbox('readwrite',s=>s.put(p));
-const pendingDelete=id=>outbox('readwrite',s=>s.delete(id));
-async function showPending(){try{const entries=await pendingAll();let el=document.getElementById('pendingSync');if(!el){el=document.createElement('div');el.id='pendingSync';el.className='hint';$('entries').before(el);}el.replaceChildren();if(entries.length){const p=document.createElement('p');p.textContent='端末に保存済み・同期待ち '+entries.length+'件（集計には未反映）';el.append(p);for(const x of entries){const row=document.createElement('p');row.textContent=x.date+'｜'+x.payer+'｜'+x.category+'｜'+x.amount+' '+x.currency+(x.receipt?'｜写真あり':'');el.append(row);}const retry=document.createElement('button');retry.type='button';retry.className='secondary';retry.textContent='今すぐ同期';retry.onclick=()=>syncOutbox();el.append(retry);}el.hidden=!entries.length;}catch(e){/* storage unavailable */}}
-async function syncOutbox(){if(syncing||busy||!navigator.onLine||!$('accessKey').value)return;syncing=true;try{for(const p of await pendingAll()){try{if(p.splitMode&&p.splitMode!=='half'&&!splitReady)throw Error('個別負担対応APIへの更新待ち');const result=await api('create',p);if(!splitMatches(result.item,p)||String(result.item.id)!==p.clientId)throw Error('同期結果を確認できません。新しいAPIの反映を確認してください。');await pendingDelete(p.clientId);++loadVersion;items=[result.item,...items.filter(x=>String(x.id)!==p.clientId)];}catch(e){showStatus('同期待ち：'+e.message,'error');break;}}render();await showPending();}catch(e){showStatus('同期できません：'+e.message,'error');}finally{syncing=false;}}
-window.addEventListener('online',syncOutbox);window.addEventListener('pageshow',syncOutbox);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncOutbox();});setInterval(syncOutbox,30000);
-async function api(action,payload={}){
- const {url,key}=config();
- let res;try{res=await fetch(url+'/expenses',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({action,payload}),signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(60000):undefined});}catch(e){throw Object.assign(Error('通信できません'),{retryable:true});}
- let obj;try{obj=await res.json();}catch(_){throw Error('APIからJSONが返りません。WorkerのコードとURLを確認してください');}
- if(!res.ok||!obj.ok)throw Object.assign(Error(obj.error||'保存処理に失敗しました'),{retryable:[502,503,504,429].includes(res.status)||String(obj.error||'').includes('為替レートを取得できません')});
- return obj;
-}
-function setTab(t){const overview=t==='overview';$('registerPanel').hidden=overview;$('overviewPanel').hidden=!overview;$('tabRegister').setAttribute('aria-selected',String(!overview));$('tabOverview').setAttribute('aria-selected',String(overview));location.hash=overview?'overview':'register';if(overview&&$('accessKey').value)load();else if(overview)render();}
-function moneyCurrency(value){$('currency').value=value;document.querySelectorAll('input[name="currencyChoice"]').forEach(r=>{r.checked=r.value===value});$('currency').dispatchEvent(new Event('change'));}
-document.querySelectorAll('input[name="currencyChoice"]').forEach(r=>r.addEventListener('change',()=>{if(r.checked)moneyCurrency(r.value)}));
-function safeDate(value){
- if(value==null||value==='')return '';
- const raw=String(value).trim();
- let jp=raw.match(/^(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/);
- if(jp)return validYmd(Number(jp[1]),Number(jp[2]),Number(jp[3]));
- if(/^\d{5}$/.test(raw)){const n=Number(raw);const d=new Date(Date.UTC(1899,11,30)+n*86400000);return validYmd(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());}
- let match=raw.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:$|[T\s])/);
- if(match)return validYmd(Number(match[1]),Number(match[2]),Number(match[3]));
- match=raw.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
- if(match)return validYmd(Number(match[3]),Number(match[1]),Number(match[2]));
- const monthNames=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
- match=raw.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(\d{4})\b/i);
- if(match)return validYmd(Number(match[3]),monthNames.indexOf(match[1].slice(0,3).toLowerCase())+1,Number(match[2]));
- match=raw.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)[,]?\s+(\d{4})\b/i);
- if(match)return validYmd(Number(match[3]),monthNames.indexOf(match[2].slice(0,3).toLowerCase())+1,Number(match[1]));
- // Some sheet text formats omit the year; this trip is explicitly in 2026.
- match=raw.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})\b/i);
- if(match)return validYmd(2026,monthNames.indexOf(match[1].slice(0,3).toLowerCase())+1,Number(match[2]));
- return '';
-}
-function validYmd(y,m,d){
- if(!Number.isInteger(y)||!Number.isInteger(m)||!Number.isInteger(d))return '';
- const date=new Date(Date.UTC(y,m-1,d));
- if(date.getUTCFullYear()!==y||date.getUTCMonth()!==m-1||date.getUTCDate()!==d)return '';
- return String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-}
-function syncSpendDate(){const v=$('spendDate').value;const parts=v.split('-');$('spendDateDisplay').textContent=parts.length===3?parts[0]+'年'+Number(parts[1])+'月'+Number(parts[2])+'日':'日付を選択';}
-$('spendDate').addEventListener('input',syncSpendDate);$('spendDate').addEventListener('change',syncSpendDate);
-let receiptData='',receiptReading=false,receiptVersion=0;function resetReceipt(){++receiptVersion;receiptData='';receiptReading=false;$('receiptPhoto').value='';$('receiptPreview').hidden=true;$('receiptPreview').removeAttribute('src');$('receiptRemoveLabel').hidden=true;$('removeReceipt').checked=false;$('receiptStatus').textContent='撮影・画像選択後にAIで読み取り、入力欄に反映します。写真は登録時にGoogle Driveへ保存します。';}function resetForm(){$('expenseForm').reset();$('参加者AShare').value='';$('参加者BShare').value='';resetReceipt();editing=null;$('formTitle').textContent='新しい支出を登録';$('submitExpense').textContent='支出を登録する';$('cancelEdit').hidden=true;$('spendDate').value=dateLocal();syncSpendDate();$('category').value='食事';moneyCurrency('MAD');syncCategory();syncSplit();}
-function fillEdit(item){if(item.splitMode==='transfer'){showStatus('旧版の精算済み送金は編集できません。必要なら一覧から削除してください。','error');return;}resetReceipt();document.querySelectorAll('input[name="expenseScope"]').forEach(r=>r.checked=r.value===(item.splitMode==='transfer'?'精算済み':item.scope==='個人支出'?'個人支出':'精算対象'));if(false && item.receiptId){$('receiptRemoveLabel').hidden=false;$('receiptStatus').textContent='登録済みの写真があります。新しい画像を選択すると置き換えます。';}editing=item.id;$('formTitle').textContent='支出を編集';document.querySelectorAll('input[name="payerChoice"]').forEach(r=>{r.checked=r.value===item.payer});$('spendDate').value=safeDate(item.date);syncSpendDate();$('category').value=item.category==='チケット'?'入園料':item.category;moneyCurrency(item.currency);$('amount').value=item.amount;document.querySelectorAll('input[name="splitChoice"]').forEach(r=>r.checked=r.value===(item.splitMode==='custom'?'custom':'half'));$('参加者AShare').value=item.splitMode==='custom'&&item.参加者AShare!=null?String(item.参加者AShare):'';$('参加者BShare').value=item.splitMode==='custom'&&item.参加者AShare!=null?String(Math.round((Number(item.amount)-Number(item.参加者AShare))*(item.currency==='JPY'?1:100))/(item.currency==='JPY'?1:100)):'';syncSplit();$('memo').value=item.memo||'';$('submitExpense').textContent='変更を保存する';$('cancelEdit').hidden=false;syncCategory();setTab('register');window.scrollTo({top:0,behavior:'smooth'});}
-function scopeChoice(){return document.querySelector('input[name="expenseScope"]:checked')?.value||'精算対象';}
-function splitChoice(){return document.querySelector('input[name="splitChoice"]:checked')?.value||'half';}
-function validSharePair(total,a,b,currency){
- const unit=currency==='JPY'?1:100;
- if([total,a,b].some(x=>x==null||String(x).trim()===''))return false;
- const values=[total,a,b].map(Number);
- if(!values.every(x=>Number.isFinite(x)&&x>=0&&Math.abs(x*unit-Math.round(x*unit))<0.00001)||values[0]<=0)return false;
- const [t,x,y]=values.map(n=>Math.round(n*unit));return x+y===t;
-}
-function syncSplit(){
- const custom=scopeChoice()==='精算対象'&&splitChoice()==='custom';
- $('splitFields').hidden=scopeChoice()!=='精算対象';$('customSplit').hidden=!custom;
- const total=$('amount').value,a=$('参加者AShare').value,b=$('参加者BShare').value,cur=$('currency').value;
- const valid=validSharePair(total,a,b,cur);
- for(const id of ['参加者AShare','参加者BShare']){const el=$(id);el.required=custom;el.disabled=!custom;el.step=cur==='JPY'?1:0.01;el.setCustomValidity(custom&&!valid?'2人の負担額を支払金額と一致させてください。':'');}
- const preview=$('splitPreview');preview.textContent=!custom?'':valid?'支払金額と一致しています。':'2人の負担額の合計を支払金額と一致させてください。';preview.style.color=custom&&!valid?'#b42318':'';
-}
-document.querySelectorAll('input[name="expenseScope"],input[name="splitChoice"],input[name="currencyChoice"]').forEach(r=>r.addEventListener('change',syncSplit));
-for(const id of ['amount','参加者AShare','参加者BShare'])$(id).addEventListener('input',syncSplit);$('currency').addEventListener('change',syncSplit);$('expenseForm').addEventListener('change',syncSplit);syncSplit();
-function splitAmounts(x){const total=Number(x.yen);if(!Number.isFinite(total)||total<0)throw Error('円換算額が不正です');if(x.splitMode==='custom'){const amount=Number(x.amount),part=Number(x.参加者AShare);if(x.参加者AShare==null||x.参加者AShare===''||!Number.isFinite(amount)||amount<=0||!Number.isFinite(part)||part<0||part>amount)throw Error('負担額が不正です');const a=total*part/amount;return [a,total-a];}if(x.splitMode&&x.splitMode!=='half')throw Error('負担方式が不正です');return [total/2,total/2];}
-function splitMatches(item,p){return !!item&&((!p.splitMode||p.splitMode==='half')?(!item.splitMode||item.splitMode==='half'):item.splitMode===p.splitMode&&(p.splitMode!=='custom'||item.参加者AShare!=null&&item.参加者AShare!==''&&Number(item.参加者AShare)===p.参加者AShare));}
-function num(v){const x=Number(String(v).replace(/,/g,''));return Number.isFinite(x)?x:0;}
-function yen(v){return currency.format(Math.round(num(v)));}
-function renderStats(parent,values){parent.replaceChildren();const rows=Object.entries(values).sort((a,b)=>b[1]-a[1]);if(!rows.length){parent.textContent='まだ支出はありません。';return;}for(const [label,value] of rows){const row=document.createElement('div');row.className='summaryRow';const left=document.createElement('span'),right=document.createElement('strong');left.textContent=label;right.textContent=yen(value);row.append(left,right);parent.append(row);}}
-
-// Visual selection buttons sync to the real category select (the GAS API schema is unchanged).
-const categoryButtons=Array.from(document.querySelectorAll('[data-category]'));
-function syncCategory(){for(const b of categoryButtons){const selected=b.dataset.category===$('category').value;b.setAttribute('aria-pressed',String(selected));}}
-for(const b of categoryButtons)b.addEventListener('click',()=>{$('category').value=b.dataset.category;syncCategory();});
-$('category').addEventListener('change',syncCategory);syncCategory();
-const palette=['#a32d3c','#c65b69','#df8892','#2175b8','#76a9ce','#f0c4ca'];
-function selectedPeopleAndCategories(){
- const payer=$('filterPayer').value,category=$('filterCategory').value;
- return items.filter(x=>(payer==='all'||x.payer===payer)&&(category==='all'||x.category===category));
-}
-function filteredItems(){
- const period=$('filterPeriod').value,today=dateLocal();
- return selectedPeopleAndCategories().filter(x=>{
- const date=safeDate(x.date);
- return period==='all'||period==='today'&&date===today||period==='trip'&&date>='2026-12-19'&&date<='2026-12-26';
- });
-}
-function selectorOptions(el,values,allLabel){
- const current=el.value;el.replaceChildren();const all=document.createElement('option');all.value='all';all.textContent=allLabel;el.append(all);
- for(const v of values){const option=document.createElement('option');option.value=v;option.textContent=v;el.append(option);}
- el.value=values.includes(current)?current:'all';
-}
-function sums(rows,key){const result={};for(const x of rows)result[x[key]]=(result[x[key]]||0)+num(x.yen);return result;}
-function renderCategory(values,total){
- const stats=$('categoryStats'),sorted=Object.entries(values).sort((a,b)=>b[1]-a[1]);stats.replaceChildren();
- const donut=$('categoryDonut');$('donutTotal').textContent=yen(total);
- if(!sorted.length||total<=0){stats.textContent='まだ支出はありません。';donut.style.background='#f0dedf';donut.setAttribute('aria-label','費目別のデータはありません');return;}
- let current=0;const stops=[];
- sorted.forEach(([name,value],i)=>{const from=current;current+=value/total*100;stops.push(palette[i%palette.length]+' '+from.toFixed(3)+'% '+current.toFixed(3)+'%');
- const line=document.createElement('div');line.className='summaryRow';const label=document.createElement('span');const dot=document.createElement('i');dot.className='legendDot';dot.style.background=palette[i%palette.length];label.append(dot,document.createTextNode(name));const v=document.createElement('strong');v.textContent=yen(value);line.append(label,v);stats.append(line);
- });donut.style.background='conic-gradient('+stops.join(',')+')';donut.setAttribute('aria-label',sorted.map(([k,v])=>k+': '+yen(v)).join('、'));
-}
-function renderPayers(values){
- const root=$('payerStats');root.replaceChildren();const rows=Object.entries(values).sort((a,b)=>b[1]-a[1]);
- if(!rows.length){root.textContent='まだ支出はありません。';return;}const max=Math.max(...rows.map(x=>x[1]),1);
- for(const [name,value] of rows){
- const row=document.createElement('div');row.className='barRow';const label=document.createElement('span');label.textContent=name;
- const track=document.createElement('div');track.className='barTrack';const fill=document.createElement('div');fill.className='barFill';fill.style.width=(value/max*100)+'%';track.append(fill);
- const amount=document.createElement('strong');amount.textContent=yen(value);row.append(label,track,amount);root.append(row);
- }
-}
-function renderSettlement(){
- const root=$('settlementStats');root.replaceChildren();
- const heading=document.createElement('h3');heading.textContent='最終精算（全期間・全費目）';root.append(heading);
- const line=(label,value)=>{const row=document.createElement('div');row.className='summaryRow';const a=document.createElement('span'),b=document.createElement('strong');a.textContent=label;b.textContent=value;row.append(a,b);root.append(row);};
- if(!splitReady){line('最終精算','接続して最新版APIを確認してください');return;}const paid=[0,0],owed=[0,0];let transfer=0;
- try{const seen=new Set();for(const x of items){if(x.status==='削除')continue;if(!x.id||seen.has(String(x.id)))throw Error('支出IDを確認してください');seen.add(String(x.id));if(x.scope==='個人支出'&&x.splitMode!=='transfer')continue;
- const i=x.payer==='参加者A'?0:x.payer==='参加者B'?1:-1;if(i<0)throw Error('支払者を確認してください');
- if(x.splitMode==='transfer'){if(x.currency!=='JPY'||!Number.isInteger(Number(x.amount))||Number(x.amount)<=0)throw Error('精算済み送金を確認してください');transfer+=(i===0?1:-1)*Number(x.amount);continue;}
- const [a,b]=splitAmounts(x);paid[i]+=Number(x.yen);owed[0]+=a;owed[1]+=b;}
- const net=Math.round(paid[0]-owed[0]+transfer);
- line('精算対象支出',yen(paid[0]+paid[1]));line('参加者A 支払額 / 負担額',yen(paid[0])+' / '+yen(owed[0]));line('参加者B 支払額 / 負担額',yen(paid[1])+' / '+yen(owed[1]));if(transfer!==0)line('旧版登録の送金（差引）',(transfer>0?'参加者A → 参加者B ':'参加者B → 参加者A ')+yen(Math.abs(transfer)));
- line('残りの最終精算額',net===0?'精算不要':(net>0?'参加者B → 参加者A ':'参加者A → 参加者B ')+yen(Math.abs(net)));
- }catch(e){line('精算額','確認が必要：'+e.message);}
- const note=document.createElement('p');note.className='hint';note.textContent='最終精算は絞り込みに関係なく全明細を対象とします。個人支出は除外します。旧版で送金が登録されていた場合のみ差し引きます。端数は最終差額で1円単位に丸めます。';root.append(note);
-}
-function renderDaily(rows){
- const root=$('dailyStats');root.replaceChildren();const byDate={};for(const x of rows){const date=safeDate(x.date);if(date)byDate[date]=(byDate[date]||0)+num(x.yen);}
- const dates=Object.keys(byDate).sort();if(!dates.length){root.textContent='まだ支出はありません。';return;}
- const max=Math.max(...Object.values(byDate),1),bars=document.createElement('div');bars.className='dailyBars';bars.setAttribute('role','img');bars.setAttribute('aria-label','日別の円換算支出推移');
- for(const day of dates){const value=byDate[day];const col=document.createElement('div');col.className='dailyCol';
- const txt=document.createElement('span');txt.className='sum';txt.textContent=yen(value);const bar=document.createElement('div');bar.className='bar';bar.style.height=Math.max(2,Math.round(value/max*125))+'px';
- const date=document.createElement('span');date.className='date';date.textContent=day.slice(5).replace('-','/');col.title=day+' '+yen(value);col.append(txt,bar,date);bars.append(col);
- }root.append(bars);
-}
-function renderEntries(rows){
- const root=$('entries');root.replaceChildren();if(!rows.length){root.textContent='該当する支出はありません。';return;}
- const scroll=document.createElement('div');scroll.className='tableScroll';const table=document.createElement('table');table.className='entryTable';const head=document.createElement('thead');const hr=document.createElement('tr');
- for(const name of ['日付','支払者','計上区分','費目','現地通貨','円換算','メモ','写真','操作']){const th=document.createElement('th');th.textContent=name;hr.append(th);}head.append(hr);table.append(head);
- const body=document.createElement('tbody');
- for(const item of rows.slice().sort((a,b)=>safeDate(b.date).localeCompare(safeDate(a.date)))){
- const tr=document.createElement('tr');
- for(const value of [safeDate(item.date)||'日付未設定（編集してください）',item.payer,item.splitMode==='transfer'?'精算済み送金':item.scope==='個人支出'?'個人支出':item.splitMode==='custom'?'個別負担（参加者A '+item.参加者AShare+' '+item.currency+'）':'折半',item.category,num(item.amount).toLocaleString('ja-JP')+' '+item.currency,yen(item.yen),item.memo||'—']){const td=document.createElement('td');td.textContent=String(value);if(String(value)===yen(item.yen))td.className='amountCell';if(String(value).startsWith('日付未設定'))td.className='invalidDate';tr.append(td);}
- const photo=document.createElement('td');if(false && item.receiptId){const a=document.createElement('a');a.href='#preview-disabled'+encodeURIComponent(item.receiptId);a.target='_blank';a.rel='noopener';a.textContent='写真';photo.append(a);}else photo.textContent='—';tr.append(photo);
- const action=document.createElement('td');const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='編集';edit.setAttribute('aria-label','支出を編集');edit.addEventListener('click',()=>fillEdit(item));
- const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='削除';del.setAttribute('aria-label','支出を削除');del.addEventListener('click',async()=>{if(!confirm('この支出を削除しますか？\\nスプレッドシートには履歴が残ります。添付写真はGoogle Driveのゴミ箱へ移動します。'))return;if(busy)return;busy=true;try{del.disabled=true;const result=await api('delete',{id:item.id,splitVersion:2});if(!result.item||String(result.item.id)!==String(item.id)||result.item.status!=='削除')throw Error('削除結果を確認できません。支出一覧を再読み込みしてください。');++loadVersion;items=items.filter(x=>String(x.id)!==String(item.id));showCompletion('削除が完了しました','支出を集計対象から除外しました。',true);render();showStatus('','ok');}catch(e){showStatus(e.message,'error');del.disabled=false;}finally{busy=false;}});
- action.append(edit,document.createTextNode(' '),del);tr.append(action);body.append(tr);
- }table.append(body);scroll.append(table);root.append(scroll);
-}
-for(const id of ['filterPeriod','filterPayer','filterCategory'])$(id).addEventListener('change',render);
-$('clearFilters').addEventListener('click',()=>{$('filterPeriod').value='all';$('filterPayer').value='all';$('filterCategory').value='all';render();});
-
-function render(){
- selectorOptions($('filterPayer'),['参加者A','参加者B'],'全員');
- selectorOptions($('filterCategory'),categories.filter(c=>items.some(x=>x.category===c)),'すべて');
- const entries=filteredItems(),rows=entries.filter(x=>x.scope!=='個人支出'),total=rows.reduce((sum,x)=>sum+num(x.yen),0);
- // Cards are always TODAY and ALL TIME. Payer/category filters still apply.
- const all=selectedPeopleAndCategories().filter(x=>x.scope!=='個人支出'),today=dateLocal();
- const todayRows=all.filter(x=>safeDate(x.date)===today);
- const todayMadRows=todayRows.filter(x=>x.currency==='MAD');
- const allMadRows=all.filter(x=>x.currency==='MAD');
- const formatMad=rows=>new Intl.NumberFormat('ja-JP',{maximumFractionDigits:2}).format(rows.reduce((sum,x)=>sum+num(x.amount),0))+' MAD';
- $('todayMad').textContent=formatMad(todayMadRows);
- $('todayYen').textContent=yen(todayRows.reduce((sum,x)=>sum+num(x.yen),0));
- $('totalMad').textContent=formatMad(allMadRows);
- $('totalYen').textContent=yen(all.reduce((sum,x)=>sum+num(x.yen),0));
- $('todayMadCount').textContent=todayMadRows.length+'件｜MADで支払った分';
- $('todayYenCount').textContent=todayRows.length+'件｜全通貨を円換算';
- $('totalMadCount').textContent=allMadRows.length+'件｜MADで支払った分';
- $('totalYenCount').textContent=all.length+'件｜全通貨を円換算';
- renderCategory(sums(rows,'category'),total);renderPayers(sums(rows,'payer'));renderSettlement();renderDaily(rows);renderEntries(entries);
-
-}
-
-function showCompletion(title,description,deletion){$('successTitle').textContent=title;$('successDescription').textContent=description;$('continueRegister').hidden=deletion;$('viewAfterSave').textContent=deletion?'閉じる':'支出を確認する';$('expenseSuccess').showModal();}
-async function load(){
- const version=++loadVersion;
- try{
-  const result=await api('list',{splitVersion:2});if(version!==loadVersion)return false;splitReady=result.splitVersion===2;items=(result.items||[]).map(x=>({...x,payer:x.payer==='本人'?'参加者A':x.payer==='同行者'?'参加者B':x.payer}));render();
-  showStatus('','ok');$('settings').open=false;await showPending();syncOutbox();return true;
- }catch(err){
-  if(version!==loadVersion)return false;splitReady=false;showStatus('接続できません：'+err.message,'error');await showPending();if(!err.retryable)$('settings').open=true;return false;
- }
-}
-$('endpoint').value=(()=>{const saved=localStorage.getItem('italy-preview-expense-endpoint');return saved&&saved.trim().replace(/\/+$/,'')==="https://preview-disabled.invalid"?saved:"https://preview-disabled.invalid";})();$('accessKey').value=restoreAuth();window.addEventListener('storage',e=>{if((e.key===REMEMBER_KEY||e.key===null)&&!e.newValue){++authEpoch;++loadVersion;forgetAuth();$('accessKey').value='';items=[];render();$('settings').open=true;}});window.addEventListener('focus',expireAuth);
-$('spendDate').value=dateLocal();syncSpendDate();
-$('tabRegister').addEventListener('click',()=>setTab('register'));$('tabOverview').addEventListener('click',()=>setTab('overview'));
-$('connect').addEventListener('click',async()=>{try{const {url,key}=config();const epoch=++authEpoch;try{localStorage.setItem('italy-preview-expense-endpoint',url);}catch(_){}if(await load()&&epoch===authEpoch&&$('accessKey').value.trim()===key)rememberAuth(key);}catch(e){showStatus(e.message,'error');}});
-$('disconnect').addEventListener('click',()=>{++authEpoch;++loadVersion;$('accessKey').value='';forgetAuth();items=[];render();showStatus('ログアウトしました。再利用するにはアクセスキーを入力してください。');$('settings').open=true;});
-$('reload').addEventListener('click',load);$('cancelEdit').addEventListener('click',resetForm);
-$('currency').addEventListener('change',()=>{$('rateHint').textContent=$('currency').value==='MAD'?'MADは登録時の参考為替レートを自動取得・固定保存します。':'日本円の支出は為替換算せず、そのまま集計します。';});
-$('receiptPhoto').addEventListener('change',async()=>{const version=++receiptVersion;const file=$('receiptPhoto').files[0];receiptData='';$('receiptPreview').hidden=true;if(!file){receiptReading=false;$('submitExpense').disabled=busy;return;}receiptReading=true;$('submitExpense').disabled=true;$('receiptStatus').textContent='写真を準備中…';try{const url=URL.createObjectURL(file);let img;try{img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url;});}finally{URL.revokeObjectURL(url);}if(version!==receiptVersion)return;const canvas=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/jpeg',.8);if(data.length>1300000)data=canvas.toDataURL('image/jpeg',.55);if(data.length>1300000)throw Error('画像が大きすぎます');receiptData=data;$('receiptPreview').src=data;$('receiptPreview').hidden=false;$('receiptStatus').textContent='写真を添付しました。AIで読み取り中…';try{if(!navigator.onLine)throw Error('オフライン');const result=await api('readReceipt',{image:data});if(version!==receiptVersion)return;const f=result.fields||{},changed=[];if(typeof f.amount==='number'&&f.amount>0){$('amount').value=f.amount;changed.push('金額');}if(['MAD','JPY'].includes(f.currency)){moneyCurrency(f.currency);changed.push('通貨');}if(f.date&&safeDate(f.date)){$('spendDate').value=safeDate(f.date);syncSpendDate();changed.push('日付');}if(categories.includes(f.category)){$('category').value=f.category==='チケット'?'入園料':f.category;syncCategory();changed.push('費目');}if(typeof f.memo==='string'&&f.memo.trim()){$('memo').value=f.memo.slice(0,400);changed.push('メモ');}$('receiptStatus').textContent=changed.length?'AIで入力しました：'+changed.join('・')+'。内容をご確認ください。':'読み取れる項目がありませんでした。手入力してください。';}catch(e){if(version===receiptVersion)$('receiptStatus').textContent='写真は添付済みです。AI読み取りができないため手入力してください。';}}catch(e){if(version===receiptVersion){$('receiptPhoto').value='';$('receiptStatus').textContent='画像を読み込めません。JPEGなど別の写真を選択してください。';}}finally{if(version===receiptVersion){receiptReading=false;$('submitExpense').disabled=busy;}}});
-$('expenseForm').addEventListener('submit',async e=>{
- e.preventDefault();if(busy||receiptReading||syncing)return;
- const payload={splitVersion:2,date:safeDate($('spendDate').value),payer:document.querySelector('input[name="payerChoice"]:checked')?.value||'',category:$('category').value,memo:$('memo').value,currency:$('currency').value,amount:Number($('amount').value),scope:document.querySelector('input[name="expenseScope"]:checked')?.value||'精算対象',receipt:receiptData,removeReceipt:$('removeReceipt').checked};
- const scope=scopeChoice();payload.splitMode=scope==='精算対象'?splitChoice():'half';
- if(payload.splitMode==='custom'){
- if(!splitReady){showStatus('個別負担対応APIが未確認です。最新版へ更新後に登録してください。','error');return;}
- if(!validSharePair($('amount').value,$('参加者AShare').value,$('参加者BShare').value,payload.currency)){showStatus('2人の負担額を支払金額と一致させてください。','error');return;}
- payload.参加者AShare=Number($('参加者AShare').value);payload.参加者BShare=Number($('参加者BShare').value);
- }
- if(!payload.date){showStatus('支払日を入力してください。','error');$('spendDate').focus();return;}
- if(!payload.payer||!payload.amount||payload.amount<=0){showStatus('支払者と正しい金額を入力してください。','error');return;}
- if(editing)payload.id=editing;
- busy=true;$('submitExpense').disabled=true;
- try{
-  const wasEditing=Boolean(editing);
-  if(!wasEditing){config();payload.clientId=crypto.randomUUID();await pendingPut(payload);}
-  let result;try{result=await api(wasEditing?'update':'create',payload);}catch(err){if(!wasEditing&&err.retryable){resetForm();showCompletion('端末への保存が完了しました','通信復旧後、アプリを開いている間に自動同期します。',false);await showPending();return;}if(!wasEditing)await pendingDelete(payload.clientId);throw err;}
-  if(!wasEditing&&splitMatches(result.item,payload)&&String(result.item.id)===payload.clientId)await pendingDelete(payload.clientId);
-  else if(!wasEditing){await pendingDelete(payload.clientId);showStatus('新しい同期APIが未反映の可能性があります。登録済みか一覧で確認してください。','error');return;}
-  const saved=result.item;
-  if(!splitMatches(saved,payload)||!saved.id||saved.scope!==payload.scope||(payload.receipt&&!saved.receiptId)||safeDate(saved.date)!==payload.date||(wasEditing&&String(saved.id)!==String(payload.id))){showStatus('保存先の日付を確認できません。重複登録を避けるため、再登録せず支出一覧を確認してください。','error');return;}
-  ++loadVersion;
-  items=[saved,...items.filter(x=>String(x.id)!==String(saved.id))];
-  resetForm();
-  showCompletion(wasEditing?'編集が完了しました':'登録が完了しました','支出をスプレッドシートに保存しました。',false);
-  render();
-  showStatus('','ok');
- }catch(err){showStatus('保存できません：'+err.message,'error');}finally{busy=false;$('submitExpense').disabled=false;}
-});
-
-$('continueRegister').addEventListener('click',()=>{$('expenseSuccess').close();$('payer参加者A').focus();});
-$('viewAfterSave').addEventListener('click',()=>{const deletion=$('continueRegister').hidden;$('expenseSuccess').close();if(!deletion)setTab('overview');});
-if($('endpoint').value&&$('accessKey').value){const key=$('accessKey').value.trim(),epoch=authEpoch;load().then(ok=>{if(ok&&!remembered&&epoch===authEpoch&&$('accessKey').value.trim()===key)rememberAuth(key);});}else{showStatus('初回設定が必要です。下の「接続設定・利用者の認証」を開いてWorkerのURLとアクセスキーを入力してください。');$('settings').open=true;}
-if(location.hash==='#overview'){ $('registerPanel').hidden=true;$('overviewPanel').hidden=false;$('tabRegister').setAttribute('aria-selected','false');$('tabOverview').setAttribute('aria-selected','true');}showPending();
-})();
+<script type="module">import {payload,gasClient,gasURL,displayMinor,yenTotals,PEOPLE,CATS} from './src/travel.mjs';
+const $=id=>document.getElementById(id), q=n=>document.querySelector('input[name="'+n+'"]:checked'), all=s=>[...document.querySelectorAll(s)];
+let client=null,items=[],editing=null,pending=null,busy=false;
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
+const status=s=>{let e=$('italyStatus');if(!e){e=document.createElement('p');e.id='italyStatus';e.setAttribute('role','status');$('expenseForm').before(e)}e.textContent=s};
+const yen=n=>displayMinor(n,'JPY');
+function sync(){const custom=q('splitChoice')?.value==='custom';$('customSplit').hidden=!custom;for(const p of PEOPLE){const e=$(p+'Share');e.required=custom;e.disabled=!custom;e.step=$('currency').value==='JPY'?1:.01;} $('amount').step=$('currency').value==='JPY'?1:.01;}
+function tab(v){const o=v==='overview';$('registerPanel').hidden=o;$('overviewPanel').hidden=!o;$('tabRegister').setAttribute('aria-selected',String(!o));$('tabOverview').setAttribute('aria-selected',String(o));location.hash=v;if(o)render();}
+function reset(){editing=null;pending=null;$('expenseForm').reset();$('spendDate').value=today();$('currency').value='EUR';$('cancelEdit').hidden=true;$('submitExpense').textContent='支出を登録する';sync();}
+function render(){const rows=items.filter(x=>($('filterPayer').value==='all'||String(x.payer)===$('filterPayer').value)&&($('filterCategory').value==='all'||x.category===$('filterCategory').value)&&($('filterPeriod').value==='all'||($('filterPeriod').value==='today'?x.date===today():x.date>='2027-02-24'&&x.date<='2027-03-04')));const sum=(r,c)=>r.filter(x=>x.currency===c).reduce((a,x)=>a+x.amount,0);const t=items.filter(x=>x.date===today());for(const [id,r] of [['today',t],['total',items]]){$(id+'Mad').textContent=displayMinor(sum(r,'EUR'),'EUR');$(id+'Yen').textContent=yen(r.reduce((a,x)=>a+x.yen,0));}const b=yenTotals(rows);$('settlementStats').textContent=PEOPLE.map((p,i)=>p+'：'+yen(b.balances[i])).join(' ／ ');for(const [id,key] of [['categoryStats','category'],['payerStats','payer'],['dailyStats','date']]){const e=$(id);e.replaceChildren();const m=new Map();for(const x of rows)m.set(x[key],(m.get(x[key])||0)+x.yen);for(const [k,v] of m){const d=document.createElement('div');d.className='summaryRow';d.textContent=(key==='payer'?PEOPLE[k]:k)+' '+yen(v);e.append(d)}}$('donutTotal').textContent=yen(b.total);const e=$('entries');e.replaceChildren();for(const x of rows){const d=document.createElement('div');d.className='card';const p=document.createElement('p');p.textContent=x.date+'｜'+PEOPLE[x.payer]+'｜'+x.category+'｜'+displayMinor(x.amount,x.currency)+'｜'+x.memo;d.append(p);for(const [label,fn] of [['編集',()=>edit(x)],['削除',()=>remove(x)]]){const a=document.createElement('button');a.type='button';a.className='secondary';a.textContent=label;a.onclick=fn;d.append(a)}e.append(d)}}
+async function load(){if(!client)throw Error('先に接続してください');const r=await client('list');items=r.items;render();}
+function edit(x){reset();editing=x;$('spendDate').value=x.date;$('category').value=x.category;$('memo').value=x.memo;$('currency').value=x.currency;all('[name=currencyChoice]').forEach(e=>e.checked=e.value===x.currency);all('[name=payerChoice]').forEach(e=>e.checked=e.value===PEOPLE[x.payer]);all('[name=splitChoice]').forEach(e=>e.checked=e.value===x.mode);$('amount').value=x.amount/(x.currency==='EUR'?100:1);PEOPLE.forEach((p,i)=>$(p+'Share').value=x.shares[i]/(x.currency==='EUR'?100:1));$('cancelEdit').hidden=false;$('submitExpense').textContent='変更を保存する';sync();tab('register')}
+async function remove(x){if(!client||busy||!confirm('削除しますか？'))return;busy=true;try{const r=await client('delete',{id:x.id,version:x.version});if(r.item?.id!==x.id)throw Error('削除結果を確認できません');await load();status('削除しました')}catch(e){status(e.message)}finally{busy=false}}
+$('connect').onclick=async()=>{if(busy)return;busy=true;try{const u=new URL(gasURL($('endpoint').value.trim()));if(u.hostname!=='script.google.com')throw Error('GAS URLを指定してください');const c=gasClient(u.href,$('accessKey').value);await c('healthcheck');client=c;await load();$('accessKey').value='';status('接続しました')}catch(e){client=null;items=[];render();status(e.message)}finally{busy=false}};
+$('disconnect').onclick=()=>{client=null;items=[];$('accessKey').value='';render();status('ログアウトしました')};
+$('expenseForm').onsubmit=async e=>{e.preventDefault();if(busy)return;if(!client){status('先に接続してください');return}busy=true;$('submitExpense').disabled=true;try{const f={amount:$('amount').value,currency:$('currency').value,payer:PEOPLE.indexOf(q('payerChoice')?.value),date:$('spendDate').value,category:$('category').value,mode:q('splitChoice').value,shares:PEOPLE.map(p=>$(p+'Share').value),memo:$('memo').value};const p=payload(f,editing?.id||pending||crypto.randomUUID(),editing?.version);pending=p.id;const r=await client(editing?'update':'create',p);if(r.item?.id!==p.id)throw Error('保存結果を確認できません');reset();await load();status('保存しました')}catch(e){status(e.message)}finally{busy=false;$('submitExpense').disabled=false}};
+all('[name=currencyChoice]').forEach(e=>e.onchange=()=>{$('currency').value=e.value;sync()});all('[name=splitChoice]').forEach(e=>e.onchange=sync);all('[data-category]').forEach(e=>e.onclick=()=>{$('category').value=e.dataset.category;all('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b===e)))});$('tabRegister').onclick=()=>tab('register');$('tabOverview').onclick=()=>tab('overview');$('cancelEdit').onclick=reset;$('reload').onclick=()=>load().catch(e=>status(e.message));for(const id of ['filterPeriod','filterPayer','filterCategory'])$(id).onchange=render;for(const [id,values] of [['filterPayer',PEOPLE.map((p,i)=>[i,p])],['filterCategory',CATS.map(p=>[p,p])]])for(const [v,l] of values)$(id).add(new Option(l,v));$('clearFilters').onclick=()=>{for(const id of ['filterPeriod','filterPayer','filterCategory'])$(id).value='all';render()};reset();tab(location.hash==='#overview'?'overview':'register');
 </script><nav class="appBottom" aria-label="主要メニュー"><div class="appBottomInner"><a href="./index.html#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10v10H15v-6H9v6H3Z"/></svg><span>ホーム</span></a><a href="./index.html#itinerary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16"/></svg><span>日程</span></a><a href="./index.html#reservations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 5v14"/></svg><span>予約</span></a><a href="#register" aria-current="page" id="expenseNavLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h17v15H3z M15 10h6v6h-6z"/></svg><span>支出</span></a><a href="./index.html#travelBot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4z"/></svg><span>AI</span></a></div></nav><script>document.getElementById("expenseNavLink").addEventListener("click",function(e){e.preventDefault();document.getElementById("tabRegister").click();window.scrollTo(0,0)});</script><script id="pwaUpdateBootstrap">(()=>{'use strict';
 const version=document.querySelector('meta[name="morocco-release"]').content,base=new URL('./',location.href),page=location.pathname.endsWith('/')?'index.html':location.pathname.split('/').pop();
 let dirty=false,checking=false,lastCheck=0,target='',failed=false;
