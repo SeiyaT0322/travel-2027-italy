@@ -21,7 +21,7 @@ jobs:
       - name: Checkout Italy app branch
         uses: actions/checkout@v4
         with:
-          ref: dev/italy-mvp
+          ref: dev/morocco-direct-rebuild
       - name: Verify JavaScript syntax and regression tests
         run: |
           for f in src/*.mjs; do node --check "$f" || exit 1; done
@@ -48,7 +48,7 @@ jobs:
 
       - name: Verify published version
         run: |
-          curl --fail --retry 3 --retry-delay 5 -sSL 'https://seiyat0322.github.io/travel-2027-italy/?v=20270101-10' | grep -F '版 20270101-10' >/dev/null
+          curl --fail --retry 3 --retry-delay 5 -sSL 'https://seiyat0322.github.io/travel-2027-italy/?v=20270101-11' | grep -F '版 20270101-11' >/dev/null
 
 # Release 20270101-1: private hotel detail parity
 
@@ -62,7 +62,7 @@ jobs:
 
 # Release 20270101-5: embedded city maps, navigation and supported browser runner
 
-# Release 20270101-10: daily details and diary draft
+# Release 20270101-11: daily details and diary draft
 
 # Hotel detail visibility and connection guidance
 
@@ -73,3 +73,5 @@ jobs:
 # Publish licensed souvenir images
 
 # User-reported mobile parity fixes
+
+# Direct Morocco UI rebuild, retain mandatory release gate
