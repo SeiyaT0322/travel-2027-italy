@@ -1,0 +1,2 @@
+// Integer minor units; three anonymous participants.
+export function splitExpense(total,payer,custom=null){if(!Number.isSafeInteger(total)||total<=0||!Number.isInteger(payer)||payer<0||payer>2)throw Error("Invalid expense");const shares=custom===null?Array.from({length:3},(_,i)=>Math.floor(total/3)+(i<total%3?1:0)):custom;if(!Array.isArray(shares)||shares.length!==3||!shares.every(x=>Number.isSafeInteger(x)&&x>=0)||shares.reduce((a,b)=>a+b,0)!==total)throw Error("Invalid shares");return {shares:[...shares],balances:shares.map((x,i)=>(i===payer?total:0)-x)}}
