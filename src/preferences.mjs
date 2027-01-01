@@ -10,3 +10,8 @@ export function clearSession(st=storage()){try{st?.removeItem(SESSION_KEY);}catc
 export function readNames(st=storage()){try{const v=JSON.parse(st?.getItem(NAMES_KEY)||'null');return displayNames(Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='string')?v:[]);}catch{return displayNames([]);}}
 export function writeNames(v,st=storage()){if(!st)return false;try{st.setItem(NAMES_KEY,JSON.stringify(displayNames(v)));return true;}catch{return false;}}
 export function clearNames(st=storage()){try{st?.removeItem(NAMES_KEY);}catch{}}
+
+export const readChecks=()=>JSON.parse(storage()?.getItem('italyChecksV1')||'[]');
+export const writeChecks=indices=>storage().setItem('italyChecksV1',JSON.stringify(indices));
+export const readTheme=()=>storage()?.getItem('italyThemeV1')==='dark';
+export const writeTheme=dark=>storage()?.setItem('italyThemeV1',dark?'dark':'light');

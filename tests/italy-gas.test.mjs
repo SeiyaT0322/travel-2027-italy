@@ -23,3 +23,27 @@ test('minor unit validation, exact 3 input allocation',()=>{assert.equal(minor('
 test('client enforces GAS URL and service ID',async()=>{assert.throws(()=>gasClient('https://evil.example',key));const c=gasClient('https://script.google.com/macros/s/test/exec',key,async(url,opts)=>{assert.equal(opts.cache,'no-store');assert.equal(opts.credentials,'omit');assert.equal(JSON.parse(opts.body).secret,key);return {ok:true,json:async()=>({ok:true,service:'morocco-expenses',version:3})}});await assert.rejects(()=>c('healthcheck'));});
 
 test('configured names only returned by authenticated trip read',()=>{const m=mock();assert.deepEqual(m.call('trip').trip.participants,['Alpha','Beta','Gamma']);assert(!m.call('trip',{},'bad').ok);assert(!('participants' in m.call('healthcheck')));});
+
+import {metadata,withMeta,sharedRows,matchesSaved,driveFileId} from '../src/expense-scope.mjs';
+import {yenTotals} from '../src/travel.mjs';
+const testUrl='https://drive.google.com/file/d/exampleReceipt123/view';
+test('personal expenses persist for each payer without moving any balance',()=>{
+ for(const payer of [0,1,2])for(const currency of ['EUR','JPY']){
+  const m=mock(),q=payload(withMeta({...p,currency,payer,personal:true,amount:currency==='EUR'?'9.01':'901',receipt:testUrl}),id);
+  const saved=m.call('create',q).item;assert(matchesSaved(saved,q));assert(matchesSaved(m.call('create',q).item,q));
+  const rows=m.call('list').items;assert.equal(rows.length,1);assert.deepEqual(metadata(rows[0]),{personal:true,receipt:testUrl,memo:'sample'});
+  assert.equal(sharedRows(rows).length,0);assert.deepEqual(totals(rows)[currency],[0,0,0]);assert.deepEqual(yenTotals(rows).balances,[0,0,0]);
+  const edit=m.call('update',{...p,version:1});assert(edit.ok);assert(!metadata(edit.item).personal);assert.equal(metadata(edit.item).receipt,'');assert.equal(sharedRows(m.call('list').items).length,1);
+ }
+});
+test('legacy custom allocations including a sole payer remain shared',()=>{
+ assert.equal(sharedRows([{...p,shares:[0,1001,0]}]).length,1);
+ assert.equal(metadata({...p,memo:'[IT19:P:-]'}).personal,false);
+ const escaped=withMeta({...p,memo:'[IT19:P:-]'});assert.equal(metadata(escaped).memo,'[IT19:P:-]');assert(!metadata(escaped).personal);
+});
+test('file links and memo capacity are validated before write',()=>{
+ for(const x of ['https://drive.google.com.evil.example/file/d/exampleReceipt123/view','javascript:alert(1)','https://drive.google.com/drive/folders/exampleReceipt123'])assert.throws(()=>driveFileId(x));
+ assert.equal(driveFileId(testUrl+'?usp=sharing'),'exampleReceipt123');
+ assert.equal(withMeta({memo:'x'.repeat(400)}).memo.length,400);assert.throws(()=>withMeta({memo:'x'.repeat(400),personal:true}));
+ assert(!matchesSaved({...p,memo:'changed'},p));
+});

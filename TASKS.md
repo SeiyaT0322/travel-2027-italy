@@ -45,3 +45,51 @@
 - モロッコの5タブ下部固定ナビ、ホーム3列タイル、予約・日程・支出の専用画面、青アクセント、Today現地・日本時計と日付切替を移植。イタリア版のみ変更。
 - 旅行者名の順序は非公開旅行情報JSONの participants 配列。認証後にのみ返すGAS対応を用意。支出者ID 0〜2 は不変、実名前は公開ソース・端末保存に書き込まない。
 - 48件 Node検査合格。実機・本番認証は別記。生成AI接続は未完であり、掲載情報からの応答のまま。
+
+### Information-depth audit 20261231-10
+Reference Morocco index blob 1211753e; Italy baseline bdda2cbd. Summary map/route, day plans, 20 hotel equipment fields, cost categories, culture walk-through, souvenirs 77 vs 15, tour inclusion matrix identified. Added public candidate routes and seven model itineraries (not booked), 20-item hotel inquiry checklist (not verified per hotel), eight cultural explanations, six budget categories and preparation, five arrangement categories, 62 additional souvenir candidates with illustrative planning allowances (not observed prices). Existing 19 attractions, 11 dining, 71 packing and private trip unchanged. Static checks: 77 souvenir cards, unique IDs, existing guide cards unchanged, no private names/dates. Remaining: individual hotel equipment evidence and separate review pros/cons, actual itinerary assignment after confirmation, facility opening/closure/fees, venue-specific restaurant images and additional restaurant, verified souvenir prices/photos, actual paid/included amounts, generative AI and authenticated iPhone verification. Node suite not rerun in current context. No Morocco changes or paid service.
+
+### 2027-01-01 — private itinerary and hotel detail parity
+- Compared Morocco hotel accordion (20 fields, review split, maps) with Italy. Private Sheet: nine days, eight bookings, eight timed events preserved; eight day route notes, three sets of twenty amenity fields, positive/negative review notes, public sources. Unknowns explicitly labeled; no private itinerary in source. Generic authenticated hotel card now renders fields, review split and map/official/photo links; versioned cache updated. Static readback pending; authenticated mobile and full Node suite not yet verified. No Morocco changes or paid service.
+
+### 20270101-2
+13 attraction information updates; 77 souvenir entries with purchase-area, photo-search and price-search links; 11 restaurant photo/menu search links; Da Michele dated secondary menu price. No new image embeds or verified 77 product prices; hotel photos and booking originals remain pending. Static checks passed, full Node and authenticated device tests pending. No private data or Morocco changes.
+
+### 20270101-14 • D04 / D16 / D19
+Base dev/morocco-direct-rebuild 30c22b2bb62f94dfaab18c59db41ba423bc5f0c8. 53089423312 verified -13. Port schedule.js calendar DOM and expenses.html controls, category, payer and daily charts. Italy buildTimeline, GAS schema, three-person settlement and storage unchanged. Scope charts and entries only. Added synthetic mobile checks. Live authentication, full device parity and remaining content pending.
+
+### 20270101-15 • D02/D03
+Base f7ca8cf551d0e7aaf39b35cc156699b49f8a0192. Live -14 authenticated read succeeded. Fix pre-trip next-day double tap using displayed index. Add summary map, linked day rows, nightly lodging and guide photos. Browser checks include logout clearing. GAS, data schema and settlements unchanged. Live -15 verification pending.
+
+### 20270101-16 • D15/D17/D18
+Base 165671137eebf9465f7127c643dc681d34482a15. Auth-only booking costs use explicit totals only, no posting or inferred payment. Journal JSON import into memory, no network or overwriting. Date and rail guide lookup, no remote model. Synthetic UI, privacy and aggregation tests. GAS and three-person balances untouched. Shared server journal, photo storage and missing receipts remain pending.
+
+### 20270101-17 • D01 D02 D16 D19
+Source travel-2026-morocco@75c4d83aec018c577aa40d8f7df44566239100d4. Target dev/morocco-direct-rebuild@fe4e141f0f4d97f31f5138fe2d761fff117ba13a. Reuse original header, theme, language control, home/booking menu order and SVGs, TODAY carousel frame, expense category and radio pickers. Replace destination content, use the existing three payers and nine Italy categories; keep manual shares, GAS contract and session boundaries. No source travel or credential data copied. Browser comparisons guard layout and controls. Remaining: compare page bodies, diary and AI, authenticated device review.
+
+- Original guideCity / guideCards wrappers, packing group counts, souvenir filter logic, travel assistant form, culture timeline and daily tour matrix. Keep 77 Italy items and 71 packing choices. Restored tour and expense nav links caught by initial gate. Tests include logout clearing all private tour rows.
+
+### 20270101-18 • D17
+Source journal.html, journal.css, journal.js from Morocco, adapted to Italy 3-person identity and authenticated dates. Reuse date buttons, day plan, album tabs, filters, image grid/viewer and local ZIP. No remote image or diary storage. In-memory files cleared on logout; archive includes originals and may retain position metadata. Test only synthetic images. Base 7e44fa0f85c3b807454b71ebec8c859bd58a6efc.
+
+### 20270101-19 • IT05/IT10/D16
+Base 9f4a74472f8bba8cfa8ff0f2cadd1c36b3fa294d (dev/morocco-direct-rebuild). Render Morocco expenseScope/splitChoice and receipt preview. Personal rows remain visible to the travel group. Use existing GAS v3 custom shares [100% to payer], plus [IT19:P:-] memo header, or validated Drive file ID in place of '-'. Ordinary shared rows keep plain text. Skip personal amounts in totals, charts and settlement; require both the marker and matching shares. The 400-character budget includes the header. Validate save echo, do not invent an ID on retry. No server, shared-sheet schema, grant or Morocco changes. Original photo remains tab-local unless downloaded. Link references existing Drive file; no permission changes, image upload, OCR or persistent offline queue. Run GAS mock and browser create/edit tests with synthetic data.
+
+## 20270101-20
+Use the Morocco nine-column expense table with Italy's existing share, receipt and edit controls. Show read-only whole-yen instructions across all shared expenses, separate from filtered views. Never record transfers or count missing conversions as zero. No backend changes.
+
+## 20270101-21
+Separate the filter note from settlement transfers and avoid reporting zero debt before connection. Verify both UI regions in mobile Chromium.
+
+## 20270101-22
+Added an authenticated route sweep covering itinerary, reservations, all reservation subpages, five guide pages, packing, journal, search, expense register/overview and print. The sweep asserts each route renders with authenticated data and no disconnected-state banner. No GAS or schema changes.
+
+## 20270101-23
+Port original four sliders, seven preparation checks, hotel checklist, culture wrapper and persistent theme. Italy uses a manual EUR rate and three-person totals independent of settlement. Add a private user-initiated JSON round trip for photos with comments and diary drafts. No automatic server synchronization. Verify route-specific visibility including the actual print button and visible disconnected prompts. Keep GAS and permissions unchanged.
+
+## 20270101-24
+Restore Morocco expense completion dialog and live split preview using the Italy currency parser. Test shortfall and matching totals, then both post-save actions for synthetic records. No new services or changes to actual expenses.
+
+
+## 20270101-25
+原本 travel-2026-morocco@75c4d83aec018c577aa40d8f7df44566239100d4 から画面再構築。旧版は archive/italy-20270101-24 に保全。イタリア用掲載情報、既存GAS、端末保存、3人精算を継承。原本の個人情報・接続先は除外。

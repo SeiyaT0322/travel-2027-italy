@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {makeApi} from '../src/api.mjs';
+const origin='https://demo.invalid';
+const valid={id:'synthetic-00000001',currency:'JPY',total:1200,payer:0,note:'demo',shares:[400,400,400]};
+function fixture(){const rows=new Map();const api=makeApi({verify:async r=>r.headers.get('Authorization')==='synthetic-test'?{id:'demo'}:null,store:{getTrip:async()=>({demo:true}),listExpenses:async()=>[...rows.values()],insertOnce:async row=>{if(!rows.has(row.id))rows.set(row.id,row);return rows.get(row.id)}}});return {rows,call:(body=valid,opts={})=>api(new Request(origin+(opts.path||'/api/expenses'),{method:opts.method||'POST',headers:{Authorization:opts.auth===false?'':'synthetic-test',Origin:opts.origin||origin,'Content-Type':opts.type||'application/json'},...((opts.method||'POST')==='POST'?{body:JSON.stringify(body)}:{})}))}}
+for(const [name,body,opts,status] of [['unauthorized',valid,{auth:false},401],['cross origin',valid,{origin:'https://other.invalid'},403],['wrong type',valid,{type:'text/plain'},415],['bad currency',{...valid,currency:'USD'},{},400],['bad shares',{...valid,shares:[1,2,3]},{},400],['bad payer',{...valid,payer:3},{},400],['bad id',{...valid,id:'x'},{},400],['valid',valid,{},200],['trip',valid,{method:'GET',path:'/api/trip'},200]])test(name,async()=>{const f=fixture();const r=await f.call(body,opts);assert.equal(r.status,status);assert.equal(r.headers.get('Cache-Control'),'no-store');if(status!==200)assert.equal(f.rows.size,0)});
+test('duplicate retry',async()=>{const f=fixture();const a=await f.call();const b=await f.call();assert.deepEqual(await a.json(),await b.json());assert.equal(f.rows.size,1)});

@@ -1,3 +1,4 @@
+
 :root{--ink:#302b27;--muted:#776a60;--line:#e5d8c8;--bg:#f7f1e9;--paper:#fffdf9;--teal:#835039;--orange:#b16b42;--pale:#f1e3d3;--shadow:0 8px 28px #74472512}*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;min-width:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}body.dark{--ink:#f2e7dc;--muted:#c6b5a5;--line:#675247;--bg:#211c1a;--paper:#302823;--teal:#e2a47d;--orange:#efb482;--pale:#4b392f;--shadow:none}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(100% - 32px,1040px);margin:auto;min-width:0}.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}.topInner{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:60px}.logo{font-family:Georgia,serif;letter-spacing:.14em;font-weight:bold;font-size:15px;white-space:nowrap}.topActions{display:flex;gap:6px}.smallbtn{border:1px solid var(--line);border-radius:24px;color:var(--ink);background:transparent;padding:6px 11px;font-size:12px;white-space:nowrap}.scrollNav{display:flex;overflow-x:auto;gap:7px;padding:0 0 11px;scrollbar-width:none}.scrollNav::-webkit-scrollbar{display:none}.scrollNav a{flex:0 0 auto;border:1px solid var(--line);border-radius:100px;padding:5px 11px;font-size:11px;color:var(--ink);background:var(--paper);white-space:nowrap}.scrollNav a.active{background:var(--teal);color:#fff;border-color:var(--teal)}.hero{background:linear-gradient(135deg,#284c44,#8a563e 65%,#be8655);color:#fff;padding:28px 0 26px}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;font-weight:700}.hero h1{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:400;font-size:clamp(28px,3.5vw,36px);line-height:1.3;letter-spacing:.015em;margin:0}.heroDate{display:block;font-size:17px;font-weight:400;line-height:1.5;letter-spacing:.04em;margin-bottom:5px;color:#faf1e7}.heroTitle{display:block}.hero .pillrow{margin-top:16px}.hero .heroLinks{margin-top:12px}.hero p{font-size:13px;max-width:580px;color:#faf1e7}.pillrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}.pill{border:1px solid #ffffff55;border-radius:25px;padding:6px 11px;font-size:11px;color:#fff}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:22px}.stat{background:#ffffffed;border-radius:12px;padding:13px;color:#3f352d;min-width:0}.stat small{display:block;color:#806f60;font-size:10px}.stat strong{font-size:18px;overflow-wrap:anywhere}.page{padding-bottom:55px}section{padding-top:34px;min-width:0}.sectHead{display:flex;gap:9px;align-items:baseline;margin-bottom:16px}.num{font:italic 19px Georgia,serif;color:var(--orange)}h2{font-size:22px;letter-spacing:.03em;margin:0}h3{font-size:16px;margin:0 0 10px}h4{margin:0 0 6px;font-size:14px}.muted{color:var(--muted)}.sub{font-size:12px;color:var(--muted);margin:-8px 0 17px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0;margin-bottom:13px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.mapbox{background:#efe2cf;border-radius:12px;overflow:hidden;padding:9px}.mapbox svg{display:block;width:100%;height:auto}.maplabel{font-size:11px;color:#655b50;margin:10px 0 0}.timeline{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:15px 0 4px}.timeday{border:1px solid var(--line);border-radius:10px;padding:8px 3px;background:var(--paper);text-align:center;min-width:0}.timeday b{font-size:12px;display:block}.timeday span{display:block;font-size:10px;line-height:1.5;color:var(--muted)}.timeday.em{border-color:var(--teal);background:var(--pale)}.tag{display:inline-flex;align-items:center;border-radius:6px;background:var(--pale);color:var(--teal);padding:3px 7px;font-size:10px;font-weight:700}.tag.proposal{background:#fae8d9;color:#985638}.tag.pending{background:#fff1ce;color:#835b1a}.details{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0}.details>div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;min-width:0;overflow-wrap:anywhere}.details>div:nth-child(odd){font-size:11px;color:var(--muted);padding-right:12px}.details>div:nth-last-child(-n+2){border-bottom:0}.flights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.flight{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.flight .route{font-size:19px;font-weight:800;letter-spacing:.03em}.flight .when{font-size:12px;margin-top:4px}.flight .flightno{font-size:11px;color:var(--muted)}.routearrow{color:var(--orange)}.info{border-left:3px solid var(--teal);background:var(--pale);padding:12px 13px;border-radius:0 9px 9px 0;font-size:12px;margin:12px 0}.warn{border-left-color:var(--orange);background:#faecdf;color:#6d4833}.days{display:flex;gap:7px;overflow:auto;padding-bottom:10px;scrollbar-width:none}.days button{flex:0 0 auto;border:1px solid var(--line);color:var(--ink);background:var(--paper);padding:9px 14px;border-radius:9px;font-size:12px}.days button.active{background:var(--teal);color:#fff;border-color:var(--teal)}.dayCard{display:none}.dayCard.active{display:block}.dayIntro{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:13px}.dayIntro h3{font-size:19px;margin:0}.schedule{position:relative;margin-top:11px}.entry{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.time{font-size:11px;color:var(--muted)}.entry p{margin:3px 0 0;font-size:12px}.entry strong{font-size:13px}.spots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.spot{padding:11px;background:var(--bg);border-radius:9px;min-width:0}.spot b{display:block;font-size:12px}.spot span{display:block;font-size:11px;color:var(--muted)}.spot a{font-size:11px}.badgeLine{display:flex;gap:6px;flex-wrap:wrap}.forecast{display:flex;gap:8px;flex-wrap:wrap}.forecast span{padding:7px 9px;border-radius:9px;background:var(--bg);font-size:12px}.budget{display:grid;grid-template-columns:1fr 1fr;gap:15px}.budget strong{font-size:27px;color:var(--teal)}.range{width:100%;accent-color:#a45f3d}.sliderline{flex-wrap:wrap;display:flex;justify-content:space-between;font-size:12px;gap:8px}.budgetctrl{margin:11px 0}.check{display:flex;align-items:start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.check input{width:19px;height:19px;accent-color:#a45f3d;flex:0 0 auto;margin-top:2px}.check:has(input:checked) span{color:var(--muted);text-decoration:line-through}.progressOuter{height:7px;background:var(--line);border-radius:10px;overflow:hidden}.progressInner{height:100%;width:0;background:var(--teal);transition:width .25s}.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.filters button{border:1px solid var(--line);border-radius:100px;background:var(--paper);padding:6px 10px;font-size:11px;color:var(--ink)}.filters button.active{background:var(--teal);color:#fff}.souvenirGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.souvenir{border:1px solid var(--line);background:var(--paper);padding:12px;border-radius:10px;min-width:0}.souvenir b{font-size:12px;display:block}.souvenir small{font-size:11px;color:var(--muted)}.souvenir i{font-size:10px;font-style:normal;color:var(--orange);display:block;margin-top:4px}.search{padding:11px 13px;border:1px solid var(--line);border-radius:10px;width:100%;background:var(--paper);color:var(--ink);outline:none;margin-bottom:12px}.footer{padding:28px 0 45px;border-top:1px solid var(--line);margin-top:45px;font-size:11px;color:var(--muted)}.linkrow{display:flex;flex-wrap:wrap;gap:8px}.linkrow a{display:inline-block;background:var(--pale);border-radius:8px;padding:9px 11px;font-size:11px}.reveal{animation:fade .35s ease both}@keyframes fade{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:680px){.wrap{width:calc(100% - 26px)}.hero{padding:27px 0}.hero h1{font-size:28px}.heroDate{font-size:16px;margin-bottom:5px}.panel{padding:14px;border-radius:13px}.grid2,.flights,.budget{grid-template-columns:1fr}.details{grid-template-columns:106px minmax(0,1fr)}.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}.souvenirGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:16px}.spot{padding:9px}.sectHead h2{font-size:20px}.logo{font-size:12px}.topActions .smallbtn{font-size:11px;padding:5px 9px}}@media(max-width:340px){.souvenirGrid,.spots{grid-template-columns:1fr}.details{grid-template-columns:92px minmax(0,1fr)}}@media print{.top,.days,.filters,.search,.topActions{display:none!important}.wrap{width:100%}.dayCard{display:block!important;break-inside:avoid}.panel{box-shadow:none}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-before:auto}}
 
@@ -95,3 +96,150 @@ html{scroll-padding-top:var(--header-offset,145px)}
 #summary .spot b{font-size:14px;font-weight:750;line-height:1.5}
 #summary .spot span{font-size:12px;font-weight:550;line-height:1.65;color:var(--ink);opacity:.85;margin-top:3px}
 #summary .panel h3{font-weight:750}
+@media(max-width:600px){
+ #summary .timeline{grid-template-columns:repeat(8,minmax(58px,1fr));overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}
+ #summary .timeday span{font-size:11.5px}
+ #summary .spot{padding:12px 10px}
+ #summary .spot b{font-size:13px}
+ #summary .spot span{font-size:11.5px}
+}
+
+.travelExpenseShortcuts{margin-top:17px;padding:14px 0 0;border-top:1px solid var(--line)}
+.travelExpenseLabel{display:block;margin:0 0 9px;font-size:12px;font-weight:800;color:var(--ink)}
+.travelExpenseLinks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.travelExpenseLinks a{display:flex;align-items:center;justify-content:center;min-height:43px;text-align:center;border-radius:10px;border:1px solid var(--teal);padding:9px 12px;font-size:13px;font-weight:750;background:var(--teal);color:#fff;text-decoration:none}
+.travelExpenseLinks a+ a{background:var(--paper);color:var(--teal)}
+.travelExpenseLinks a:hover{filter:brightness(.96)}
+@media(max-width:500px){.travelExpenseLinks{grid-template-columns:1fr}.travelExpenseLinks a{min-height:41px}}
+
+/* Expense management is a separate panel above the travel AI. */
+.travelExpensePanel{margin:30px auto 0;width:calc(100% - 32px);max-width:900px;padding:18px 20px;background:var(--card,#fffdf9);border:1px solid var(--line,#e5d8c8);border-radius:16px;box-shadow:0 5px 18px #4d3b2810}
+.travelExpenseHeader h2{margin:0 0 4px;font-size:20px;font-weight:800;color:var(--ink)}
+.travelExpenseHeader p{margin:0 0 13px;font-size:13px;color:var(--muted);font-weight:550}
+.travelExpenseEyebrow{font-size:10px;letter-spacing:.15em;color:var(--teal);font-weight:800}
+.travelExpensePanel .travelExpenseLinks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.travelExpensePanel .travelExpenseLinks a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:1px solid var(--teal);padding:9px 12px;text-align:center;text-decoration:none;font-weight:750;font-size:13px;background:var(--teal);color:#fff}
+.travelExpensePanel .travelExpenseLinks a+a{background:var(--paper);color:var(--teal)}
+.travelExpensePanel+.travelBot{margin-top:15px}
+@media(max-width:600px){.travelExpensePanel{width:calc(100% - 24px);padding:15px 14px;margin-top:25px}.travelExpensePanel .travelExpenseLinks{grid-template-columns:1fr 1fr}.travelExpensePanel .travelExpenseLinks a{font-size:12px;padding:9px 7px}}
+@media print{.travelExpensePanel{display:none}}
+
+/* Keep the expense/AI blocks and the summary visually connected. */
+.travelExpenseHeader h2{margin-bottom:12px}
+.travelBot + #summary{padding-top:10px}
+.travelExpensePanel + .travelBot{margin-bottom:10px}
+@media(max-width:600px){.travelExpensePanel + .travelBot{margin-bottom:8px}.travelBot + #summary{padding-top:12px}}
+
+.heroLinks{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:19px}
+.heroLinks a{display:inline-flex;align-items:center;min-height:38px;border:1px solid #ffffff88;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:750;color:white;background:#ffffff14}
+.heroLinks a:hover{background:#ffffff2c;text-decoration:none}
+.travelExpensePanel,.travelBot{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}
+.travelExpensePanel{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 18px!important}
+.travelExpensePanel .travelExpenseHeader{flex:1 0 180px}
+.travelExpensePanel .travelExpenseHeader h2{margin:0;font-size:19px}
+.travelExpensePanel .travelExpenseLinks{display:flex!important;align-items:center;gap:8px;flex:0 1 auto}
+.travelExpensePanel .travelExpenseLinks a{white-space:nowrap;min-height:38px!important;font-size:12px;padding:7px 12px!important}
+.flightLinkRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.flightLinkRow h3{margin:0}
+.flightLinkRow .linkrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+@media(max-width:650px){.travelExpensePanel{flex-wrap:wrap}.travelExpensePanel .travelExpenseLinks{width:100%;display:grid!important;grid-template-columns:1fr 1fr}.travelExpensePanel .travelExpenseHeader{flex-basis:100%}.travelExpensePanel .travelExpenseLinks a{white-space:normal}.flightLinkRow h3{font-size:14px}}
+
+/* Compact photo spot cards: map link beside the title. */
+.spot:has(>a){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:5px}
+.spot:has(>a)>b{display:block;min-width:0}
+.spot:has(>a)>a{font-size:11px;font-weight:750;white-space:nowrap;text-align:right}
+.spot:has(>a)>span{grid-column:1/-1}
+#schedule{padding-top:30px}
+.calendarTools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.calendarTools p{font-size:12px;color:var(--muted);margin:0}
+.zoneSwitch{display:flex;gap:5px}
+.zoneSwitch button{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.zoneSwitch button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.calendarNote{font-size:11px;color:var(--muted);margin:10px 0}
+.calendarScroll{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:640px;scrollbar-width:thin}
+.calendarGrid{min-width:1150px}
+.calendarHead{display:grid;grid-template-columns:55px repeat(8,minmax(132px,1fr));position:sticky;top:0;z-index:3;background:var(--paper)}
+.calendarDayHead,.calendarCorner{font-size:12px;font-weight:800;padding:9px 5px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.calendarBody{display:grid}
+.calendarHours{position:relative;background:var(--paper);border-right:1px solid var(--line)}
+.calendarHours span{position:absolute;right:5px;color:var(--muted);font-size:10px}
+.calendarDay{position:relative;border-right:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--paper) 0,var(--paper) 71px,var(--line) 72px)}
+.calendarEvent{position:absolute;left:3px;right:3px;border-radius:5px;color:white;font-size:10px;font-weight:750;line-height:1.25;padding:4px 5px;overflow:hidden;overflow-wrap:anywhere;z-index:1;box-shadow:0 1px 3px #0002;cursor:help}
+.calendarEvent.estimated{border:2px dashed #fff9}
+.calendarLegend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted)}
+.calendarLegend span{display:flex;align-items:center;gap:5px}
+.calendarLegend i{width:9px;height:9px;display:inline-block;border-radius:3px}
+.confirmedAccordion{margin-bottom:17px}
+@media(max-width:650px){.calendarGrid{min-width:1100px}.calendarTools{align-items:flex-start}}
+
+.hotelResearchList{display:grid;gap:10px;margin:16px 0}
+.hotelResearch{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--bg)}
+.hotelResearchTop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hotelResearchTop h3{font-size:15px;margin:0;font-weight:800}
+.hotelResearchTop span{font-size:11px;color:var(--muted)}
+.hotelResearchSub{font-size:11px;color:var(--muted);margin:4px 0 9px}
+.hotelResearchRows{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hotelResearchRows b{font-size:12px}
+.hotelResearchRows p{font-size:12px;line-height:1.7;margin:3px 0 10px}
+.hotelResearchLinks{display:flex;gap:7px;flex-wrap:wrap}
+.hotelResearchLinks a{border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:11px;font-weight:750;background:var(--paper)}
+.hotelCaveat{font-size:11px;color:var(--muted);line-height:1.7}
+@media(max-width:650px){.hotelResearchRows{grid-template-columns:1fr;gap:2px}}
+
+.guidePanel{padding:14px}
+.guideCity+.guideCity{margin-top:18px}
+.guideCity>h3{margin:0 0 8px;font-size:16px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.guideCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.guideCard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0;min-width:0}
+.guideCard summary{list-style:none;display:grid;gap:3px;cursor:pointer;padding:12px 13px}
+.guideCard summary::-webkit-details-marker{display:none}
+.guideCard summary strong{font-size:13px}
+.guideCard summary span{font-size:11px;color:var(--muted)}
+.guideCard .guideOpen{color:var(--teal);font-weight:750}
+.guideBody{border-top:1px solid var(--line);padding:11px 13px}
+.guideBody>div:not(.guideLinks){margin-bottom:7px}
+.guideBody b{font-size:11px;color:var(--teal)}
+.guideBody p{font-size:12px;line-height:1.6;margin:3px 0 7px}
+.guideLinks{display:flex;gap:7px;flex-wrap:wrap}
+.guideLinks a{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:750}
+@media(max-width:580px){.guideCards{grid-template-columns:1fr}}
+
+/* Narrow screen date labels must not wrap; align to one row. */
+.timeday b{white-space:nowrap;font-size:clamp(10px,1.25vw,13px);letter-spacing:-.02em}
+.timeline{grid-template-columns:repeat(8,minmax(55px,1fr));overflow-x:auto;gap:5px}
+.timeday{min-width:55px;padding:8px 4px}
+.calendarDayHead{white-space:nowrap}
+.calendarEvent.estimated{border:0!important}
+.calendarDay{background:repeating-linear-gradient(to bottom,var(--paper) 0,var(--paper) 75px,var(--line) 76px)}
+.guideTitle{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.includedTag{display:inline-block!important;font-size:10px!important;color:#245c48!important;background:#e1efe5;padding:2px 7px;border-radius:5px;font-weight:800}
+.guideCard[open] .guideOpen{font-size:0!important}
+.guideCard[open] .guideOpen::after{content:'閉じる ▴';font-size:11px}
+.guideCard:not([open]) .guideOpen{font-size:0!important}
+.guideCard:not([open]) .guideOpen::after{content:'詳細を見る ▾';font-size:11px}
+@media(max-width:580px){.timeline{grid-template-columns:repeat(8,65px)}.timeday b{font-size:12px}}
+
+/* Page-specific layout: sticky itinerary day headings and calendar time axis. */
+#allDays .dayAccordion{overflow:visible}
+#allDays .dayAccordion>summary{position:sticky;top:calc(var(--header-offset,145px) - 16px);z-index:12;border-radius:14px 14px 0 0;box-shadow:0 2px 5px #00000012}
+#allDays .dayAccordion:not([open])>summary{border-radius:14px}
+#allDays .dayAccLabel{min-width:0;overflow-wrap:anywhere}
+.calendarCorner{position:sticky;left:0;z-index:5;background:var(--paper)}
+.calendarHours{position:sticky;left:0;z-index:2;background:var(--paper);box-shadow:2px 0 4px #00000012}
+.calendarHead{z-index:6}
+@media(max-width:680px){
+ .page-index .topActions{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:4px!important;flex-shrink:0}
+ .page-index .placeLanguage{display:flex!important;flex:0 0 auto}
+ .page-index .placeLanguage [data-place-lang]{display:none!important}
+ .page-index .placeLanguageSelect{display:block!important;width:88px!important;max-width:88px!important;min-height:34px;font-size:13px;padding:4px 3px}
+ .page-index .topInner{gap:5px;min-height:52px}
+ .page-index .topInner .logo{font-size:10px;letter-spacing:.035em;gap:5px;min-width:0}
+ .page-index .topInner .moroccoFlag{width:25px;height:17px}
+ .page-index .topActions .smallbtn{font-size:10px;padding:5px 6px}
+}
+@media(max-width:350px){.page-index .topInner .logo{font-size:9px;letter-spacing:0}.page-index .placeLanguageSelect{width:76px!important;max-width:76px!important}.page-index .topActions .smallbtn{padding:4px}}
+@media print{#allDays .dayAccordion>summary,.calendarHours,.calendarCorner{position:static}}
+
+.hotelReviewSummary{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}.hotelReviewSummary h4{margin:0 0 6px;font-size:16px}.hotelReviewNote{font-size:12px;color:var(--muted)}.hotelReviewGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hotelReview{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}.hotelReview h5{margin:0 0 8px;font-size:14px}.hotelReview.positive h5{color:#24764b}.hotelReview.negative h5{color:#a34c37}.hotelReview ul{margin:0;padding-left:18px;font-size:14px}.hotelReview li+li{margin-top:7px}.hotelReviewTip{background:var(--pale);padding:10px;border-radius:8px;font-size:14px}.hotelReviewSummary .hotelResearchLinks{flex-wrap:wrap}@media(max-width:640px){.hotelReviewGrid{grid-template-columns:1fr}}
+.hotelAmenities{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper)}.hotelAmenities summary{font-weight:700;color:var(--teal);cursor:pointer}.hotelAmenities dl{margin:10px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.hotelAmenities dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.hotelAmenities dt{font-weight:600}.hotelAmenities dd{margin:0;overflow-wrap:anywhere}.hotelAmenities .hotelResearchLinks{flex-wrap:wrap}@media(max-width:640px){.hotelAmenities dl{grid-template-columns:1fr}}
+.hotelAccordion{padding:0;overflow:hidden}.hotelAccordion>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:15px;cursor:pointer;min-height:48px}.hotelAccordion>summary::-webkit-details-marker{display:none}.hotelAccordion>summary::after{content:"";grid-column:2;grid-row:1 / span 2;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 5px 8px}.hotelAccordion[open]>summary::after{transform:rotate(225deg);margin-bottom:0}.hotelAccordionTitle{font-size:15px;font-weight:800;line-height:1.5;grid-column:1;grid-row:1}.hotelAccordionDate{grid-column:1;grid-row:2;font-size:12px;color:var(--muted);margin-top:4px}.hotelAccordionBody{border-top:1px solid var(--line);padding:13px}.hotelContact{margin:0 0 6px;font-size:13px;overflow-wrap:anywhere}.hotelAccordion>summary:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
