@@ -49,7 +49,7 @@ const entry=entries[location.pathname.split('/').pop()];
 if(!location.hash&&entry)history.replaceState(null,'','#'+entry);
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href]');
- if(!a||e.defaultPrevented||a.target||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.origin!==location.origin||!a.hash||!entries[a.getAttribute('href').split('#')[0].replace(/^.\//,'')])return;
+ if(!a||e.defaultPrevented||a.target||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.origin!==location.origin||!a.hash||!entries[a.getAttribute('href').split('#')[0].replace(/^\.\//,'')])return;
  e.preventDefault();location.hash=a.hash;
 });
 byId('tabRegister').onclick=()=>location.hash='register';
