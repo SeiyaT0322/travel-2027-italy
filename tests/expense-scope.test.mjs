@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {metadata,withMeta,sharedRows,matchesSaved} from '../src/expense-scope.mjs';import {payload,yenTotals} from '../src/travel.mjs';
+const f={date:'2027-02-24',payer:1,category:'食事',currency:'JPY',amount:'901',mode:'equal',memo:'sample'};
+test('personal metadata uses existing contract and excludes settlement',()=>{const p=payload(withMeta({...f,personal:true,receipt:'https://drive.google.com/file/d/exampleReceipt123/view'}),'sample');assert.deepEqual(p.shares,[0,901,0]);assert.equal(metadata(p).personal,true);assert.equal(metadata(p).memo,'sample');assert.equal(sharedRows([p]).length,0);assert.deepEqual(yenTotals([p]).balances,[0,0,0]);assert(matchesSaved(p,p));});
+test('invalid receipt and oversized metadata rejected',()=>{assert.throws(()=>withMeta({...f,receipt:'https://evil.example'}));assert.throws(()=>withMeta({...f,personal:true,memo:'x'.repeat(400)}));});
