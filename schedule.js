@@ -1,4 +1,4 @@
-/* Timeline based on final Hankyu itinerary 2026-12-09. All timestamps are Morocco local time (UTC+1 in December). */
+/* Italy itinerary, explicit source time offsets. */
 (()=>{
 const root=document.getElementById('calendarGrid');if(!root)return;
 const buttons=[...document.querySelectorAll('[data-tz]')];
@@ -9,9 +9,9 @@ const color={flight:'#2c6966',train:'#2c6966',car:'#2c6966',tour:'#586aa3',meal:
 const names={flight:'航空機',train:'鉄道',car:'車で移動',tour:'観光',meal:'食事',stay:'ホテル',free:'自由時間'};
 function iso(day,time){const [mm,dd]=day.replace('12/','12/').split('/').map(Number);return '2027-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0')+'T'+time+':00+01:00';}
 function absolute(day,time){if(time.includes(' ')){const [d,t]=time.split(' ');return new Date(iso(d,t)).getTime()}return new Date(iso(day,time)).getTime();}
-const rows=e.map(([day,from,to,kind,title,detail,firm])=>({start:absolute(day,from),end:absolute(day,to),kind,title,detail,firm}));
+const rows=[{"start":1803427200000,"end":1803434700000,"kind":"flight","title":"航空便 KIX → ICN","detail":"","firm":true,"point":false},{"start":1803445500000,"end":1803494100000,"kind":"flight","title":"航空便 ICN → FCO","detail":"","firm":true,"point":false},{"start":1803547200000,"end":1803551580000,"kind":"train","title":"鉄道 ローマ → ナポリ","detail":"","firm":true,"point":false},{"start":1803628800000,"end":1803628860000,"kind":"tour","title":"ツアー集合案内","detail":"終了時刻未確定","firm":false,"point":true},{"start":1803817080000,"end":1803821220000,"kind":"train","title":"鉄道 ナポリ → ローマ","detail":"","firm":true,"point":false},{"start":1804064400000,"end":1804082400000,"kind":"stay","title":"宿の荷物預かり可能時間","detail":"","firm":false,"point":false},{"start":1804107600000,"end":1804148700000,"kind":"flight","title":"航空便 FCO → ICN","detail":"","firm":true,"point":false},{"start":1804154100000,"end":1804160700000,"kind":"flight","title":"航空便 ICN → KIX","detail":"","firm":true,"point":false}];
 let timezone='Europe/Rome';
-// Fixed, verified offsets for this December 2026 trip; no device tz database dependency.
+// Fixed, verified offsets for this February–March 2027 trip; no device tz database dependency.
 function displayOffset(){return timezone==='Asia/Tokyo'?540:60;}
 function localDate(ms){return new Date(ms+displayOffset()*60000);}
 function clock(ms){return localDate(ms).toISOString().slice(11,16);}
@@ -39,7 +39,7 @@ function render(){
    const block=document.createElement('div');block.className='calendarEvent';
    block.style.top=top+'px';block.style.height=high+'px';block.style.background=color[item.kind];
    const kindName=names[item.kind];const clippedStart=(a-start)<startHour*3600000;const short=(item.start<start||clippedStart?'継続中':clock(a))+' '+kindName+'｜'+item.title;
-   block.textContent=short;block.title=kindName+'｜'+item.title+'｜'+clock(item.start)+'〜'+clock(item.end)+'（'+(tz?'日本':'イタリア')+'時間）\n'+item.detail+(item.firm?'':'\n※終了時間などは目安');
+   block.textContent=short;block.title=kindName+'｜'+item.title+'｜'+clock(item.start)+(item.point?'':'〜'+clock(item.end))+'（'+(tz?'日本':'イタリア')+'時間）\n'+item.detail+(item.firm?'':'\n※確定時刻ではありません');
    block.setAttribute('aria-label',block.title);day.append(block);
   }
   grid.append(day);
