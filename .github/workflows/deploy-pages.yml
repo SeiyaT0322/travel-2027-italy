@@ -1,5 +1,5 @@
 name: Deploy Italy Pages
-# Deploy the tested dev/morocco-direct-rebuild source (9a36193a).
+# Deploy the tested dev/morocco-direct-rebuild source (1640fca3).
 on:
   push:
     branches: [main]
