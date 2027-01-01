@@ -11,4 +11,4 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - run: node --test tests/expense.test.mjs tests/yen-totals.test.mjs
+      - run: node --test tests/*.test.mjs

@@ -1,0 +1,1 @@
+export function exclusive(locks,task){if(!locks?.request)throw Error('この端末では安全な複数タブ制御が利用できません');return locks.request('italy-expense-outbox-v1',{mode:'exclusive',ifAvailable:true},async l=>{if(!l)throw Error('別のタブで処理中です');return task()});}
