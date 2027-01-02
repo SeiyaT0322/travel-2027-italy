@@ -25,7 +25,9 @@ function render(){
  const displayDates=dates.filter(d=>d>='2027-02-24'&&d<='2027-03-04');
  for(const d of displayDates){const x=document.createElement('div');x.className='calendarDayHead';x.textContent=d.slice(5).replace('-','/')+' '+['日','月','火','水','木','金','土'][new Date(d+'T12:00:00Z').getUTCDay()];head.append(x)}
  root.append(head);
- const grid=document.createElement('div');grid.className='calendarBody';grid.style.gridTemplateColumns='55px repeat('+displayDates.length+',minmax(132px,1fr))';
+ const grid=document.createElement('div');grid.className='calendarBody';const columns='55px repeat('+displayDates.length+',minmax(132px,1fr))';
+ head.style.gridTemplateColumns=grid.style.gridTemplateColumns=columns;
+ root.style.minWidth=(55+132*displayDates.length)+'px';
  const hours=document.createElement('div');hours.className='calendarHours';hours.style.height=height+'px';
  for(let h=startHour;h<=24;h+=2){const mark=document.createElement('span');mark.style.top=((h-startHour)*slot-8)+'px';mark.textContent=String(h).padStart(2,'0')+':00';hours.append(mark)}grid.append(hours);
  for(const d of displayDates){
@@ -40,7 +42,12 @@ function render(){
    block.style.top=top+'px';block.style.height=high+'px';block.style.background=color[item.kind];
    const kindName=names[item.kind];const clippedStart=(a-start)<startHour*3600000;const short=(item.start<start||clippedStart?'継続中':clock(a))+' '+kindName+'｜'+item.title;
    block.textContent=short;block.title=kindName+'｜'+item.title+'｜'+clock(item.start)+(item.point?'':'〜'+clock(item.end))+'（'+(tz?'日本':'イタリア')+'時間）\n'+item.detail+(item.firm?'':'\n※確定時刻ではありません');
-   block.setAttribute('aria-label',block.title);day.append(block);
+   block.setAttribute('aria-label',block.title);
+   block.setAttribute('role','button');block.tabIndex=0;block.style.cursor='pointer';
+   const show=()=>{const note=document.getElementById('calendarTimeNote');note.setAttribute('aria-live','polite');note.textContent=d.slice(5).replace('-','/')+' ・ '+block.title.replaceAll('\n',' ')};
+   block.onclick=show;
+   block.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();show()}};
+   day.append(block);
   }
   grid.append(day);
  }
