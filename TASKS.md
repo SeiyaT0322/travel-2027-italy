@@ -102,3 +102,11 @@ Restore Morocco expense completion dialog and live split preview using the Italy
 
 ## 20270101-28
 27版 run 53133944750 合格。お土産77件を品名・購入地・予算の行に変更。写真・出典・購入リンクを詳細に保持。現地情報の支払表、既存天気データによる都市別気温、歴史文化の都市カードと参考資料、手配表の導線を復元。
+
+
+## 2027-01-02 | IT06, IT07, D17
+- Journal CSP permits the same two GAS hosts as booking. Keep v3, the existing session and expense sheets. Offline code refresh uses canonical URLs without saving arbitrary query parameters.
+- Reuse the Morocco journal dialog and styles. The local viewer clears on hide, close, account change and after five minutes. Comments are encrypted and travel with a backup. Existing photos without comments remain readable. Identical IDs with changed contents are rejected.
+- Staging only. Include gas/album-extension.gs alongside the four existing candidates after comparing the live project. Configure ITALY_ALBUM_FOLDER_ID to a dedicated empty owner-only folder separate from originals and receipts. Leave ITALY_ALBUM_ENABLED unset until participant authorization and tests are complete. Set to 1 only after review. Disable by clearing the flag. Never provision another project.
+- Manual snapshots, 30 per group, one encrypted photo up to 2 MB plus comment per request. No automatic propagation of later changes. All authenticated trip members with the photo passphrase can download and request removal. Removal moves the matching snapshot to Drive trash. No permission changes. Review membership and remaining Drive space before enabling.
+- Pending owner deployment, authenticated device checks, offline reinstall/refresh and multi-device tests. Test synthetic records only. Restore the previous deployment version on regression.

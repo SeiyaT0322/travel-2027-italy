@@ -1,5 +1,5 @@
 /** Italy 2027 GAS: port of the Morocco v18 Google Sheets API.
- * Configure ITALY_SHEET_ID and ITALY_ACCESS_KEY in this NEW script's properties.
+ * Configure ITALY_SHEET_ID and ITALY_ACCESS_KEY in the verified existing Italy script's properties.
  * Never reuse the Morocco sheet, script, deployment, or credentials.
  */
 const EXP = {sheet:"支出データ", trip:"ITALY-2027", cats:["食事","飲み物","交通","宿泊","入園料","スパ","ツアー","両替","その他"], currencies:["EUR","JPY"]};
@@ -14,11 +14,16 @@ function doPost(e){
     const byKey=validKey_(expected,req.secret), byToken=!byKey&&validSession_(props,expected,req.sessionToken);
     if(!byKey&&!byToken)throw Error("認証できません");
     if(req.action==="journalPut"&&raw.length>42000)throw Error("リクエストが不正です");
-    if(!["receiptUpload","journalPut"].includes(req.action)&&raw.length>20000)throw Error("リクエストが不正です");
+    if(!["receiptUpload","journalPut","albumPut","albumDelete"].includes(req.action)&&raw.length>20000)throw Error("リクエストが不正です");
+    if(["albumList","albumGet","albumPut","albumDelete"].includes(req.action)){
+      if(!byToken||!albumEnabled_(props))throw Error("認証できません");
+      const env=receiptEnvironment_({getProperty:()=>props.getProperty("ITALY_ALBUM_FOLDER_ID")});
+      return json_({ok:true,album:albumAction_(req.action,req.payload||{},env)});
+    }
     if(["journalGet","journalPut"].includes(req.action)){if(!byToken||props.getProperty("ITALY_JOURNAL_ENABLED")!=="1")throw Error("認証できません");return json_({ok:true,journal:journalAction_(spreadsheet_(),req.action,req.payload||{})});}
     if(req.action==="originalGet"){if(!byToken||props.getProperty("ITALY_ORIGINALS_ENABLED")!=="1")throw Error("認証できません");return json_({ok:true,original:originalRead_(trip_(spreadsheet_()),req.payload?.id,originalEnvironment_(props))});}
     if(req.action==="receiptUpload")return json_({ok:true,receipt:receiptUpload_(req.payload||{},true,receiptEnvironment_(props))});
-    if(req.action==="healthcheck")return json_({ok:true,service:"italy-expenses",version:3,sessions:true,receiptUpload:!!props.getProperty("ITALY_RECEIPT_FOLDER_ID"),journalShared:props.getProperty("ITALY_JOURNAL_ENABLED")==="1",originalsShared:props.getProperty("ITALY_ORIGINALS_ENABLED")==="1"&&!!props.getProperty("ITALY_ORIGINALS_FOLDER_ID")});
+    if(req.action==="healthcheck")return json_({ok:true,service:"italy-expenses",version:3,sessions:true,albumShared:typeof albumEnabled_==="function"&&albumEnabled_(props),receiptUpload:!!props.getProperty("ITALY_RECEIPT_FOLDER_ID"),journalShared:props.getProperty("ITALY_JOURNAL_ENABLED")==="1",originalsShared:props.getProperty("ITALY_ORIGINALS_ENABLED")==="1"&&!!props.getProperty("ITALY_ORIGINALS_FOLDER_ID")});
     if(req.action==="sessionIssue"){
       if(!byKey)throw Error("認証できません");
       return json_({ok:true,expiresAt:issueSession_(props,expected,req.payload?.token)});
@@ -159,3 +164,4 @@ function receiptEnvironment_(props){
  const privateAccess=f=>f.getSharingAccess()===DriveApp.Access.PRIVATE&&f.getEditors().length===0&&f.getViewers().length===0&&!!f.getOwner()&&f.getOwner().getEmail()===Session.getEffectiveUser().getEmail();
  return {decode:s=>Utilities.base64Decode(s),folder:()=>DriveApp.getFolderById(id),privateAccess,digest:b=>Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,b).map(x=>("0"+(x&255).toString(16)).slice(-2)).join(""),blob:(b,m,n)=>Utilities.newBlob(b,m,n),lock:fn=>{const l=LockService.getScriptLock();l.waitLock(20000);try{return fn()}finally{l.releaseLock()}}};
 }
+
