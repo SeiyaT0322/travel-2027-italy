@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+test('nine daily detail navigation groups and three hotel anchors',()=>{const s=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.equal([...s.matchAll(/id="trip-day-\d+"/g)].length,9);assert.equal([...s.matchAll(/id="stay-\d+"/g)].length,3);assert.equal([...s.matchAll(/予約情報（認証） ↗/g)].length,9)});
+test('hotel booking records have separate destination',()=>{const s=fs.readFileSync(new URL('../booking.html',import.meta.url),'utf8');assert.ok(s.includes('id="hotel-bookings"'));assert.ok(s.includes("宿泊:'hotel-bookings'"))});
