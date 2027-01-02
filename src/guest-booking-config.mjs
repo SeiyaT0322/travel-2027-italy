@@ -1,3 +1,2 @@
-// Disabled until the owner verifies and deploys the existing Italy GAS booking guest scope.
-// The /exec URL is public routing metadata, not a credential. Never put the access key or PIN here.
-export const GUEST_BOOKING_ENDPOINT = null;
+// Italy booking read-only endpoint. No PIN or expense access key belongs here.
+export const GUEST_BOOKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwv1NvSKHnxKpIQR-dzjmu_cmUBUNNTeaLd_ptOhDFdyYCIszOLdsjeGGbq3OdwCJBmKQ/exec';
