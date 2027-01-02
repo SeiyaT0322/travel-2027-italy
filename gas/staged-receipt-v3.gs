@@ -10,6 +10,11 @@ function doPost(e){
     const raw=e?.postData?.contents;
     if(typeof raw!=="string"||raw.length>2820000)throw Error("リクエストが不正です");
     const req=JSON.parse(raw), props=PropertiesService.getScriptProperties();
+    // Only the exact guest actions bypass the existing key/session authorization, using separate scope.
+    if(typeof guestBookingDispatch_==="function"&&typeof req.action==="string"&&BOOKING_GUEST_ACTIONS.includes(req.action)){
+      if(raw.length>2000)throw Error("リクエストが不正です");
+      return json_(guestBookingDispatch_(req,props));
+    }
     const expected=props.getProperty("ITALY_ACCESS_KEY");
     const byKey=validKey_(expected,req.secret), byToken=!byKey&&validSession_(props,expected,req.sessionToken);
     if(!byKey&&!byToken)throw Error("認証できません");
