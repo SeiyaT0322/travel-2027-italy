@@ -7,7 +7,8 @@ const days=[...html.split('id="allDays"')[1].matchAll(/class="dayAccLabel"><b>(.
 test('all nine itinerary notes have maps, phrases and correct dates',()=>{
  assert.deepEqual(days.map(d=>d.day),[1,2,3,4,5,6,7,8,9]);
  for(const d of days)assert.equal(findGuide(d.title.split('（')[0],days)[0].day,d.day);
- assert.equal((html.match(/data-field-phrase/g)||[]).length,10);
+ assert.equal((html.match(/data-field-phrase/g)||[]).length,14);
+ for(const title of ["鉄道｜大型荷物の確認","買い物｜免税手続き","お土産｜食品の持ち帰り","食事｜3名の席とアレルギー","ローマ｜観光モデルコース（参考）","ティヴォリ｜鉄道・バス候補","ナポリ｜地下鉄と観光エリア"]) assert.ok(html.includes(title),title);
  for(const chunk of html.split('data-field-note=').slice(1)){
   const note=chunk.split('</details>')[0];assert.match(note,/www.google.com\/maps\/search/);assert.match(note,/lang="(en|it)"/);
   assert.doesNotMatch(note,/mail\.google|drive\.google|script\.google|https?:\/\/[^"]*authuser/);
