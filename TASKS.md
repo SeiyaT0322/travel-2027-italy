@@ -113,3 +113,8 @@ Restore Morocco expense completion dialog and live split preview using the Italy
 
 ## D04 / IT07
 Calendar header and timeline now share the actual nine-day column count. Tap or press Enter on a slot to read its timing in the current timezone. SAVE_GUIDE refreshes canonical script entries as well as versioned requests. Synthetic DOM and cache tests cover timezone rollover and stale offline modules. Physical screen and network tests pending.
+
+## 2027-01-02 | D05, D07, D09, D12, D18
+- Match the nine public day summaries to the existing travel times. Distinguish confirmed travel from suggestions, add public map and operator links, luggage limits, transfer reminders and local phrases. Preserve checklist indices.
+- On-device guide lookup uses public cards and day notes only. Rank date and destination matches and expand the selected entry. No API, new storage, booking identifiers or private data.
+- Check the dates, search ranking, source links and retained controls. Pending phone layout, external timetable and day-of-service checks. No production GAS or expense changes.
