@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';test('guide additions cover all planned entries',()=>{const s=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');for(const [label,n] of [['観光・食事の組み立て（候補）',9],['現地での楽しみ方',21],['注文候補',15]])assert.equal(s.split('<b>'+label+'</b>').length-1,n)});
