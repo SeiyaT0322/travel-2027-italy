@@ -6,7 +6,7 @@ function guideRecords(){
  const records=[];
  for(const id of ['days','hotels','facilities','restaurants','souvenirs','packing','basics','culture']){
   const section=$(id);if(!section)continue;
-  const nodes=[...section.querySelectorAll('details.guideCard,.dayAccordion,.hotelAccordion,.souvenirRow,.packingGroup')];
+  const nodes=[...section.querySelectorAll('details.guideCard,details.phraseCard,.dayAccordion,.hotelAccordion,.souvenirRow,.packingGroup')];
   if(id==='basics')nodes.push(...section.querySelectorAll('.panel:not(.guidePanel)'));
   for(const n of nodes.length?nodes:[section]){
    const title=n.querySelector('.hotelAccordionTitle,.dayAccLabel b,.souvenirItemInfo b,summary strong,summary b,summary,h2,h3')?.textContent||id;
