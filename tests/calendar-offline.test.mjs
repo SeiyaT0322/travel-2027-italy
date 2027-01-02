@@ -22,7 +22,7 @@ test('all nine date headers align after timezone changes, including midnight rol
 test('explicit offline refresh replaces stale canonical modules and ignores external URLs',async()=>{
  const scope='https://example.org/italy/',events={},cache=new Map(),self={registration:{scope},location:new URL(scope),addEventListener:(type,cb)=>events[type]=cb};
  const key=r=>new URL(r.url||r,scope).href;
- const storage={put:async(k,v)=>cache.set(key(k),v),match:async k=>cache.get(key(k))?.clone()};
+ const storage={delete:async k=>cache.delete(key(k)),put:async(k,v)=>cache.set(key(k),v),match:async k=>cache.get(key(k))?.clone()};
  let online=true,job;
  const fetch=async r=>{if(!online)throw Error();return new Response(key(r))};
  vm.runInNewContext(source('sw.js'),{self,caches:{open:async()=>storage},URL,Response,fetch});
@@ -35,3 +35,5 @@ test('explicit offline refresh replaces stale canonical modules and ignores exte
  assert.equal(await load('https://example.net/private'),undefined);
  assert.equal(await load('private.json'),undefined);
 });
+
+test('failed refresh invalidates prior complete-save metadata',async()=>{const scope='https://example.org/italy/',events={},cache=new Map(),self={registration:{scope},location:new URL(scope),addEventListener:(t,cb)=>events[t]=cb};const key=r=>new URL(r.url||r,scope).href;const storage={delete:async k=>cache.delete(key(k)),put:async(k,v)=>cache.set(key(k),v)};cache.set(scope+'offline-metadata.json',new Response('{}'));let job,result;vm.runInNewContext(source('sw.js'),{self,caches:{open:async()=>storage},URL,Response,fetch:async r=>key(r).includes('journal.html')?new Response('',{status:503}):new Response('ok')});events.message({data:{type:'SAVE_GUIDE'},ports:[{postMessage:v=>result=v}],waitUntil:p=>job=p});await job;assert.equal(result.ok,false);assert.equal(cache.has(scope+'offline-metadata.json'),false);});
