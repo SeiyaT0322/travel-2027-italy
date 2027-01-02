@@ -13,9 +13,11 @@ function doPost(e){
     const expected=props.getProperty("ITALY_ACCESS_KEY");
     const byKey=validKey_(expected,req.secret), byToken=!byKey&&validSession_(props,expected,req.sessionToken);
     if(!byKey&&!byToken)throw Error("認証できません");
-    if(req.action!=="receiptUpload"&&raw.length>20000)throw Error("リクエストが不正です");
+    if(req.action==="journalPut"&&raw.length>42000)throw Error("リクエストが不正です");
+    if(!["receiptUpload","journalPut"].includes(req.action)&&raw.length>20000)throw Error("リクエストが不正です");
+    if(["journalGet","journalPut"].includes(req.action)){if(!byToken||props.getProperty("ITALY_JOURNAL_ENABLED")!=="1")throw Error("認証できません");return json_({ok:true,journal:journalAction_(spreadsheet_(),req.action,req.payload||{})});}
     if(req.action==="receiptUpload")return json_({ok:true,receipt:receiptUpload_(req.payload||{},true,receiptEnvironment_(props))});
-    if(req.action==="healthcheck")return json_({ok:true,service:"italy-expenses",version:3,sessions:true,receiptUpload:!!props.getProperty("ITALY_RECEIPT_FOLDER_ID")});
+    if(req.action==="healthcheck")return json_({ok:true,service:"italy-expenses",version:3,sessions:true,receiptUpload:!!props.getProperty("ITALY_RECEIPT_FOLDER_ID"),journalShared:props.getProperty("ITALY_JOURNAL_ENABLED")==="1"});
     if(req.action==="sessionIssue"){
       if(!byKey)throw Error("認証できません");
       return json_({ok:true,expiresAt:issueSession_(props,expected,req.payload?.token)});
